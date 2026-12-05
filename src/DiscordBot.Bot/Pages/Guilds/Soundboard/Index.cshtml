@@ -86,7 +86,7 @@
                     <p class="text-text-secondary text-sm mb-1">Total Sounds</p>
                     <p id="stat-total-sounds" class="text-3xl font-bold text-text-primary">@Model.ViewModel.Stats.TotalSounds</p>
                 </div>
-                <div class="w-10 h-10 bg-accent-blue/20 rounded-lg flex items-center justify-center text-accent-blue">
+                <div class="w-10 h-10 bg-accent-blue/10 rounded-lg flex items-center justify-center text-accent-blue">
                     <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
                     </svg>
@@ -102,7 +102,7 @@
                     <p class="text-text-secondary text-sm mb-1">Plays Today</p>
                     <p class="text-3xl font-bold text-text-primary">@Model.ViewModel.Stats.PlaysToday</p>
                 </div>
-                <div class="w-10 h-10 bg-accent-blue/20 rounded-lg flex items-center justify-center text-accent-blue">
+                <div class="w-10 h-10 bg-accent-blue/10 rounded-lg flex items-center justify-center text-accent-blue">
                     <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M8 5v14l11-7z"/>
                     </svg>
@@ -125,7 +125,7 @@
                     <p class="text-text-secondary text-sm mb-1">Storage Used</p>
                     <p id="stat-storage-used" class="text-3xl font-bold text-text-primary">@Model.ViewModel.Stats.StorageUsedFormatted</p>
                 </div>
-                <div class="w-10 h-10 bg-accent-blue/20 rounded-lg flex items-center justify-center text-accent-blue">
+                <div class="w-10 h-10 bg-accent-blue/10 rounded-lg flex items-center justify-center text-accent-blue">
                     <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
                     </svg>
@@ -193,7 +193,7 @@
                                 Export All
                             </a>
                         }
-                        <span id="sound-count-chip" class="inline-flex items-center justify-center px-2.5 py-1 text-xs font-semibold text-accent-blue bg-accent-blue/20 rounded-full">
+                        <span id="sound-count-chip" class="inline-flex items-center justify-center px-2.5 py-1 text-xs font-semibold text-accent-blue bg-accent-blue/10 rounded-full">
                             @Model.ViewModel.Stats.TotalSounds @(Model.ViewModel.Stats.TotalSounds == 1 ? "sound" : "sounds")
                         </span>
                     </div>
@@ -222,7 +222,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
                         </svg>
                         <span class="text-sm font-semibold text-text-primary">Manage Categories</span>
-                        <span id="categoryCountBadge" class="@(Model.ViewModel.Categories.Count == 0 ? "hidden " : "")inline-flex items-center justify-center px-2 py-0.5 text-xs font-semibold text-accent-blue bg-accent-blue/20 rounded-full">@Model.ViewModel.Categories.Count</span>
+                        <span id="categoryCountBadge" class="@(Model.ViewModel.Categories.Count == 0 ? "hidden " : "")inline-flex items-center justify-center px-2 py-0.5 text-xs font-semibold text-accent-blue bg-accent-blue/10 rounded-full">@Model.ViewModel.Categories.Count</span>
                     </span>
                     <svg id="categoryChevron" class="w-4 h-4 text-text-secondary transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />

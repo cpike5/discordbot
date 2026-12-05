@@ -1,7 +1,7 @@
 # Discord Bot Admin UI - Design System
 
-**Version:** 2.1 ("Graphite")
-**Last Updated:** 2026-10-03
+**Version:** 2.2 ("Graphite")
+**Last Updated:** 2026-12-05
 **Target Framework:** ASP.NET Core Razor Pages + Tailwind CSS 3.4
 
 ---
@@ -27,7 +27,7 @@ Everything is driven by CSS custom properties in `src/DiscordBot.Bot/wwwroot/css
 
 ### Base Colors
 
-Every colour token is published twice: as a CSS colour (`--color-x`) and as an RGB triplet (`--color-x-rgb`). Tailwind reads the triplet (`rgb(var(--color-x-rgb) / <alpha-value>)`) so opacity modifiers such as `bg-success/20` work and follow the theme. Use the triplet in hand-written CSS whenever you need alpha: `rgba(var(--color-accent-orange-rgb), 0.12)`.
+Every colour token is published twice: as a CSS colour (`--color-x`) and as an RGB triplet (`--color-x-rgb`). Tailwind reads the triplet (`rgb(var(--color-x-rgb) / <alpha-value>)`) so opacity modifiers such as `bg-success/10` work and follow the theme. Text sits on `/10` tints (or the 12% `-bg` tokens), never `/20`: semantic ink on a 20% tint of its own fill drops below 4.5:1. `DesignTokenContrastTests` checks both tint steps and fails on a `/20` text tint in the markup. Use the triplet in hand-written CSS whenever you need alpha: `rgba(var(--color-accent-orange-rgb), 0.12)`.
 
 #### Surfaces (Graphite)
 
@@ -72,7 +72,7 @@ In a dark theme one colour cannot be both readable text on the dark surfaces and
 | accent-purple | `#9b7bea` | `#8058e4` / `#764be2` / `#6c3de0` |
 | success | `#2fbf7f` | `#208357` / `#1d774f` / `#1a6a47` |
 | warning | `#f0a323` | `#f0a323` / `#d98f16` / `#b87812` (dark text) |
-| error | `#ef4f4f` | `#d13a3a` / `#c93a3a` / `#b93434` |
+| error | `#f25a5a` | `#d13a3a` / `#c93a3a` / `#b93434` |
 | info | `#2fb3cc` | `#217f91` / `#1f7485` / `#1c6978` |
 
 Tailwind follows the split (`tailwind.config.js`): **`bg-*` utilities resolve to the fill, `text-*`, `border-*`, `ring-*` and the rest to the ink.** `bg-success text-white` and `bg-warning text-on-warning` are therefore safe, and `bg-success/10` is a tint of the fill. In hand-written CSS use `var(--color-x-fill)` for a solid background and `rgba(var(--color-x-fill-rgb), a)` for a tint. Hover in the dark theme makes a fill darker, not lighter, because a lighter fill would lose the white text.
@@ -98,7 +98,7 @@ Tailwind follows the split (`tailwind.config.js`): **`bg-*` utilities resolve to
 |-------|-------|---------------|
 | `--color-success` | `#2fbf7f` | `-hover`, `-active`, `-rgb`, `-fill*`, `-bg`, `-border` |
 | `--color-warning` | `#f0a323` | same |
-| `--color-error` | `#ef4f4f` | same |
+| `--color-error` | `#f25a5a` | same |
 | `--color-info` | `#2fb3cc` | same |
 
 Semantic colour is applied as a **soft tint** (12% of the fill, a 30% hairline of the ink, ink text) for badges and alerts; solid fills are reserved for buttons and the `badge-solid` modifier. `--color-x-bg` is that tint.
@@ -245,7 +245,7 @@ Example new theme definition:
 --font-mono:    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;            /* IDs, versions, metrics, micro-labels */
 ```
 
-All three are loaded from Google Fonts in every layout (and in the standalone pages: login, errors, portal, landing, public leaderboard). Tailwind exposes them as `font-display` / `font-heading`, `font-sans`, and `font-mono`; `h1`–`h6` and `.text-h*` pick up the display face automatically.
+All three are self-hosted as variable WOFF2 in `wwwroot/fonts/` (SIL OFL 1.1, Latin and Latin Extended subsets), declared at the top of `site.css`. Every layout and standalone page preloads the two Latin faces the first paint needs (DM Sans, Bricolage Grotesque); nothing is fetched from a third party, and the service worker caches `/fonts/` so the PWA keeps its type offline. Tailwind exposes them as `font-display` / `font-heading`, `font-sans`, and `font-mono`; `h1`–`h6` and `.text-h*` pick up the display face automatically.
 
 **Rationale:** Bricolage Grotesque has enough character to make the console recognisable at a glance; DM Sans stays neutral and legible at 13–14px for long sessions; JetBrains Mono gives every measured value the same width so columns of numbers line up.
 
@@ -406,6 +406,8 @@ The design system defines a z-index token scale to ensure consistent stacking ac
 --z-tooltip: 1200;        /* Tooltips */
 --z-toast: 1300;          /* Toast notifications */
 --z-notification: 1300;   /* Notification containers (alias for toast) */
+--z-grain: 2000;          /* Canvas film grain (pointer-events: none) */
+--z-skip-link: 2100;      /* Skip link, above every overlay */
 ```
 
 **Utility classes:** `.z-fixed`, `.z-modal-backdrop`, `.z-modal`, `.z-notification`, `.z-tooltip`, `.z-toast`
@@ -548,6 +550,8 @@ scrolling box clips anything that hangs below it (the active underline).
   Create Server
 </button>
 ```
+
+The `_Button` partial (`ButtonViewModel`) renders these same classes (`btn btn-{variant}` plus `btn-sm`/`btn-lg`), so a partial button and a hand-written one are identical.
 
 ```css
 .btn {
@@ -2119,7 +2123,7 @@ An alert is for **persistent page state** (a load failure, a degraded service, a
 </div>
 ```
 
-The variants are `alert-info`, `-success`, `-warning` and `-error`. Each is a 7% tint with a 25% hairline and a 3px rule on the leading edge in the variant's ink, with the icon and title in that ink. Colours come from `--color-info`, `--color-success`, `--color-warning` and `--color-error` (and their `-fill-rgb` triplets), so there is no hex to maintain.
+The variants are `alert-info`, `-success`, `-warning` and `-error`. Each is a 7% tint with a 40% hairline all the way round in the variant's ink, with the icon and title in that ink. There is no leading-edge stripe: the tint, the rule and the icon carry the meaning. Colours come from `--color-info`, `--color-success`, `--color-warning` and `--color-error` (and their `-fill-rgb` triplets), so there is no hex to maintain.
 
 #### Row actions
 
@@ -3537,6 +3541,17 @@ Start with mobile styles, then enhance for larger screens:
 ---
 
 ## Changelog
+
+### Version 2.2 (2026-12-05) — Audit fixes
+- Contrast: Graphite `--color-error` is `#f25a5a` (was `#ef4f4f`); text-bearing tints are `/10`, never `/20`; `DesignTokenContrastTests` checks the 10% and 12% tints and guards the markup.
+- Alerts, validation summaries, the bot status banner and the moderation evidence/note blocks lose their leading-edge stripe for a full tinted rule.
+- In-sentence links (`p`, `li`, `td`, `.form-help`, `.alert-message`) are underlined; standalone links stay bare.
+- Touch: `.badge-remove` has a 24px hit area (44px on touch); form fields, tabs, the user menu, the brand link, the sidebar close and the password toggle reach 44px under `pointer: coarse`.
+- `_Button` renders the shared `.btn` classes instead of its own utility stack.
+- Typefaces are self-hosted (`wwwroot/fonts/`) and preloaded; no Google Fonts request.
+- Widget CSS (notifications, toasts, search, autocomplete, popups) uses the motion, z-index and shadow tokens; new `--z-grain` and `--z-skip-link`; no `transition: all`.
+- Sidebar collapse animates only the rail; the top bar and content move in one step.
+- `docs/prototypes/css/tokens.css` carries the live theme blocks, held there by `PrototypeTokensTests`.
 
 ### Version 2.1 (2026-10-03) — UX polish
 - Ink and fill tokens (`--color-x` for text and lines, `--color-x-fill*` for backgrounds under white text), `text-on-warning`, and `DesignTokenContrastTests` holding every pairing at 4.5:1 in both themes.

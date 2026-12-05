@@ -114,7 +114,7 @@
                 {
                     <div class="bg-bg-primary border border-border-secondary rounded-lg p-4">
                         <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-full bg-accent-blue/20 flex items-center justify-center">
+                            <div class="w-10 h-10 rounded-full bg-accent-blue/10 flex items-center justify-center">
                                 <svg class="w-5 h-5 text-accent-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
                                 </svg>
@@ -184,7 +184,7 @@
                             <span class="text-sm text-text-secondary">Has Attachments</span>
                             @if (Model.ViewModel.Message.HasAttachments)
                             {
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-success/20 text-success">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-success/10 text-success">
                                     Yes
                                 </span>
                             }
@@ -200,7 +200,7 @@
                             <span class="text-sm text-text-secondary">Has Embeds</span>
                             @if (Model.ViewModel.Message.HasEmbeds)
                             {
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-success/20 text-success">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-success/10 text-success">
                                     Yes
                                 </span>
                             }
@@ -216,7 +216,7 @@
                             <span class="text-sm text-text-secondary">Is Reply</span>
                             @if (Model.ViewModel.Message.ReplyToMessageId.HasValue)
                             {
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-success/20 text-success">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-success/10 text-success">
                                     Yes
                                 </span>
                             }

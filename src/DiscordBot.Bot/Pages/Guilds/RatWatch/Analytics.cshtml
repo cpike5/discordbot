@@ -430,7 +430,7 @@ else
                             {
                                 var user = Model.ViewModel.MostWatched[i];
                                 var rank = i + 1;
-                                var rankBadgeClass = rank == 1 ? "bg-warning/20 text-warning" : rank <= 3 ? "bg-accent-orange/20 text-accent-orange" : "bg-bg-tertiary text-text-tertiary";
+                                var rankBadgeClass = rank == 1 ? "bg-warning/10 text-warning" : rank <= 3 ? "bg-accent-orange/10 text-accent-orange" : "bg-bg-tertiary text-text-tertiary";
                                 <tr class="hover:bg-bg-hover transition-colors">
                                     <td class="px-5 py-4">
                                         <span class="inline-flex items-center justify-center w-8 h-8 rounded-full @rankBadgeClass font-bold text-sm">@rank</span>
@@ -487,7 +487,7 @@ else
                             {
                                 var accuser = Model.ViewModel.TopAccusers[i];
                                 var rank = i + 1;
-                                var rankBadgeClass = rank == 1 ? "bg-warning/20 text-warning" : rank <= 3 ? "bg-accent-orange/20 text-accent-orange" : "bg-bg-tertiary text-text-tertiary";
+                                var rankBadgeClass = rank == 1 ? "bg-warning/10 text-warning" : rank <= 3 ? "bg-accent-orange/10 text-accent-orange" : "bg-bg-tertiary text-text-tertiary";
                                 <tr class="hover:bg-bg-hover transition-colors">
                                     <td class="px-5 py-4">
                                         <span class="inline-flex items-center justify-center w-8 h-8 rounded-full @rankBadgeClass font-bold text-sm">@rank</span>
@@ -549,7 +549,7 @@ else
                             {
                                 var user = Model.ViewModel.BiggestRats[i];
                                 var rank = i + 1;
-                                var rankBadgeClass = rank == 1 ? "bg-warning/20 text-warning" : rank <= 3 ? "bg-accent-orange/20 text-accent-orange" : "bg-bg-tertiary text-text-tertiary";
+                                var rankBadgeClass = rank == 1 ? "bg-warning/10 text-warning" : rank <= 3 ? "bg-accent-orange/10 text-accent-orange" : "bg-bg-tertiary text-text-tertiary";
                                 var guiltyRate = user.WatchesAgainst > 0 ? (double)user.GuiltyCount / user.WatchesAgainst * 100 : 0;
                                 // Standardized color thresholds: <50% success, 50-80% warning, >80% error
                                 var guiltyRateColorClass = guiltyRate < 50 ? "text-success bg-success/10" : guiltyRate <= 80 ? "text-warning bg-warning/10" : "text-error bg-error/10";

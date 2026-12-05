@@ -564,7 +564,7 @@
   }
 
   function buildIconHtml(config) {
-    return '<div class="flex-shrink-0 w-10 h-10 rounded-full bg-' + config.color + '/20 flex items-center justify-center">' +
+    return '<div class="flex-shrink-0 w-10 h-10 rounded-full bg-' + config.color + '/10 flex items-center justify-center">' +
       '<svg class="w-5 h-5 text-' + config.color + '" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">' +
       '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="' + config.iconPath + '" />' +
       '</svg></div>';

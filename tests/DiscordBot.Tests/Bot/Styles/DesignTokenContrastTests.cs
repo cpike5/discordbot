@@ -21,8 +21,12 @@ public class DesignTokenContrastTests
     private static readonly string[] Accents =
         ["accent-orange", "accent-blue", "accent-purple", "success", "warning", "error", "info"];
 
-    /// <summary>The tint alpha behind badges, alerts and <c>bg-x-bg</c> utilities.</summary>
-    private const double TintAlpha = 0.12;
+    /// <summary>
+    /// The tint alphas text sits on: 0.12 behind badges, alerts and <c>bg-x-bg</c>, 0.10 for the
+    /// <c>bg-x/10</c> utility. Stronger tints (<c>/20</c>) fail AA and are kept out of the markup by
+    /// <see cref="NoTextBearingTintIsStrongerThanTenPercent"/>.
+    /// </summary>
+    private static readonly double[] TintAlphas = [0.10, 0.12];
 
     public static TheoryData<string> Themes => new() { "graphite", "purple-dusk" };
 
@@ -64,8 +68,11 @@ public class DesignTokenContrastTests
 
             foreach (var surface in new[] { "bg-primary", "bg-secondary" })
             {
-                var tint = Blend(tokens[$"{accent}-fill"], tokens[surface], TintAlpha);
-                Check($"{accent} text on its tint over {surface}", tokens[accent], tint);
+                foreach (var alpha in TintAlphas)
+                {
+                    var tint = Blend(tokens[$"{accent}-fill"], tokens[surface], alpha);
+                    Check($"{accent} text on its {alpha:0%} tint over {surface}", tokens[accent], tint);
+                }
             }
 
             var onFill = accent == "warning" ? "on-warning" : "text-inverse";
@@ -77,6 +84,28 @@ public class DesignTokenContrastTests
         }
 
         failures.Should().BeEmpty($"every pairing in the {theme} theme must reach {MinimumRatio}:1");
+    }
+
+    [Fact]
+    public void NoTextBearingTintIsStrongerThanTenPercent()
+    {
+        // Semantic ink on a 20% tint of its own fill drops under 4.5:1 (error was 4.16:1 in Graphite).
+        // Hover states are exempt: the resting state already carries the text.
+        var root = Path.Combine(RepositoryRoot(), "src", "DiscordBot.Bot");
+        var pattern = new Regex(
+            @"(?<![:\w-])bg-(?:success|warning|error|info|accent-(?:orange|blue|purple))/20\b|bg-'\s*\+\s*\w+(?:\.\w+)*\s*\+\s*'/20\b");
+        var offenders = new[] { "Pages", "ViewModels", "Helpers", Path.Combine("wwwroot", "js") }
+            .Select(dir => Path.Combine(root, dir))
+            .Where(Directory.Exists)
+            .SelectMany(dir => Directory.EnumerateFiles(dir, "*.*", SearchOption.AllDirectories))
+            .Where(file => file.EndsWith(".cshtml", StringComparison.Ordinal)
+                || file.EndsWith(".cs", StringComparison.Ordinal)
+                || file.EndsWith(".js", StringComparison.Ordinal))
+            .Where(file => pattern.IsMatch(File.ReadAllText(file)))
+            .Select(file => Path.GetRelativePath(root, file))
+            .ToList();
+
+        offenders.Should().BeEmpty("text sits on bg-x/10 tints, never bg-x/20");
     }
 
     [Theory]

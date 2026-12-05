@@ -374,7 +374,7 @@
                         <partial name="Components/_FormToggle" model="toggle" />
                     }
                     <button type="submit" class="btn btn-secondary">Show submitted values</button>
-                    <pre id="toggle-demo-output" class="bg-bg-tertiary p-3 rounded-lg text-xs overflow-x-auto" aria-live="polite">Submit to see the values.</pre>
+                    <pre id="toggle-demo-output" tabindex="0" class="bg-bg-tertiary p-3 rounded-lg text-xs overflow-x-auto" aria-live="polite">Submit to see the values.</pre>
                 </form>
             </div>
         </div>
@@ -496,7 +496,7 @@
                     <button type="button" data-demo-dialog="typed" class="btn btn-danger">typedConfirm()</button>
                     <span class="text-sm text-text-secondary">Result: <span id="js-dialog-result" class="font-medium text-text-primary" role="status">--</span></span>
                 </div>
-                <pre class="bg-bg-tertiary p-4 rounded-lg text-xs overflow-x-auto mt-3"><code>const confirmed = await quickActions.confirm({
+                <pre class="bg-bg-tertiary p-4 rounded-lg text-xs overflow-x-auto mt-3" tabindex="0"><code>const confirmed = await quickActions.confirm({
     title: 'Confirm Action',
     message: 'Do you want to proceed with this action?',
     variant: 'warning',       // 'info' | 'warning' | 'danger'
@@ -958,7 +958,7 @@ const deleted = await quickActions.typedConfirm({
                 </p>
 
                 <h4 class="text-sm font-semibold text-text-primary mb-2">Example Usage:</h4>
-                <pre class="bg-bg-tertiary p-4 rounded-lg text-xs overflow-x-auto"><code>@@await Html.PartialAsync("Components/_Button", new ButtonViewModel
+                <pre class="bg-bg-tertiary p-4 rounded-lg text-xs overflow-x-auto" tabindex="0"><code>@@await Html.PartialAsync("Components/_Button", new ButtonViewModel
 {
     Text = "Save Changes",
     Variant = ButtonVariant.Primary,
