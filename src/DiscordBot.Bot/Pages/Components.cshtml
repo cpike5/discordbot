@@ -25,12 +25,12 @@
     <!-- 1. BUTTONS -->
     <section class="bg-bg-secondary border border-border-primary rounded-lg overflow-hidden">
         <div class="px-6 py-4 border-b border-border-primary">
-            <h3 class="text-lg font-semibold text-text-primary">Buttons</h3>
+            <h2 class="text-lg font-semibold text-text-primary">Buttons</h2>
             <p class="text-sm text-text-secondary mt-1">Interactive elements for user actions</p>
         </div>
         <div class="p-6 space-y-6">
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">Button Variants</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">Button Variants</h3>
                 <div class="flex flex-wrap gap-3">
                     @foreach (var btn in Model.ButtonVariants)
                     {
@@ -40,7 +40,7 @@
             </div>
 
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">Button Sizes</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">Button Sizes</h3>
                 <div class="flex flex-wrap items-center gap-3">
                     @foreach (var btn in Model.ButtonSizes)
                     {
@@ -50,7 +50,7 @@
             </div>
 
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">Icon Buttons</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">Icon Buttons</h3>
                 <div class="flex flex-wrap gap-3">
                     @foreach (var btn in Model.IconButtons)
                     {
@@ -60,7 +60,7 @@
             </div>
 
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">Loading State</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">Loading State</h3>
                 <div>
                     @await Html.PartialAsync("Components/_Button", Model.LoadingButton)
                 </div>
@@ -71,12 +71,12 @@
     <!-- 2. BADGES -->
     <section class="bg-bg-secondary border border-border-primary rounded-lg overflow-hidden">
         <div class="px-6 py-4 border-b border-border-primary">
-            <h3 class="text-lg font-semibold text-text-primary">Badges</h3>
+            <h2 class="text-lg font-semibold text-text-primary">Badges</h2>
             <p class="text-sm text-text-secondary mt-1">Labels for status, categories, and tags</p>
         </div>
         <div class="p-6 space-y-6">
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">Filled Style</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">Filled Style</h3>
                 <div class="flex flex-wrap gap-2">
                     @foreach (var badge in Model.BadgeFilledVariants)
                     {
@@ -86,7 +86,7 @@
             </div>
 
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">Outline Style</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">Outline Style</h3>
                 <div class="flex flex-wrap gap-2">
                     @foreach (var badge in Model.BadgeOutlineVariants)
                     {
@@ -96,7 +96,7 @@
             </div>
 
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">Badge Sizes</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">Badge Sizes</h3>
                 <div class="flex flex-wrap items-center gap-2">
                     @foreach (var badge in Model.BadgeSizes)
                     {
@@ -110,12 +110,12 @@
     <!-- 3. STATUS INDICATORS -->
     <section class="bg-bg-secondary border border-border-primary rounded-lg overflow-hidden">
         <div class="px-6 py-4 border-b border-border-primary">
-            <h3 class="text-lg font-semibold text-text-primary">Status Indicators</h3>
+            <h2 class="text-lg font-semibold text-text-primary">Status Indicators</h2>
             <p class="text-sm text-text-secondary mt-1">Visual status displays for users and services</p>
         </div>
         <div class="p-6 space-y-6">
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">Dot Only</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">Dot Only</h3>
                 <div class="flex flex-wrap gap-4">
                     @foreach (var status in Model.StatusDotOnly)
                     {
@@ -125,7 +125,7 @@
             </div>
 
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">Dot With Text</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">Dot With Text</h3>
                 <div class="flex flex-wrap gap-4">
                     @foreach (var status in Model.StatusWithText)
                     {
@@ -135,7 +135,7 @@
             </div>
 
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">Badge Style</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">Badge Style</h3>
                 <div class="flex flex-wrap gap-3">
                     @foreach (var status in Model.StatusBadgeStyle)
                     {
@@ -145,7 +145,7 @@
             </div>
 
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">Pulsing Animation</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">Pulsing Animation</h3>
                 <div class="flex flex-wrap gap-4">
                     @foreach (var status in Model.StatusPulsing)
                     {
@@ -159,12 +159,12 @@
     <!-- 4. LOADING SPINNERS -->
     <section class="bg-bg-secondary border border-border-primary rounded-lg overflow-hidden">
         <div class="px-6 py-4 border-b border-border-primary">
-            <h3 class="text-lg font-semibold text-text-primary">Loading Spinners</h3>
+            <h2 class="text-lg font-semibold text-text-primary">Loading Spinners</h2>
             <p class="text-sm text-text-secondary mt-1">Animated loading indicators</p>
         </div>
         <div class="p-6 space-y-6">
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">Spinner Variants</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">Spinner Variants</h3>
                 <div class="flex flex-wrap gap-8">
                     @foreach (var spinner in Model.SpinnerVariants)
                     {
@@ -174,7 +174,7 @@
             </div>
 
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">Spinner Sizes</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">Spinner Sizes</h3>
                 <div class="flex flex-wrap items-center gap-8">
                     @foreach (var spinner in Model.SpinnerSizes)
                     {
@@ -184,7 +184,7 @@
             </div>
 
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">With Message</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">With Message</h3>
                 <div>
                     @await Html.PartialAsync("Components/_LoadingSpinner", Model.SpinnerWithMessage)
                 </div>
@@ -195,19 +195,19 @@
     <!-- 5. FORM INPUTS -->
     <section class="bg-bg-secondary border border-border-primary rounded-lg overflow-hidden">
         <div class="px-6 py-4 border-b border-border-primary">
-            <h3 class="text-lg font-semibold text-text-primary">Form Inputs</h3>
+            <h2 class="text-lg font-semibold text-text-primary">Form Inputs</h2>
             <p class="text-sm text-text-secondary mt-1">Text input fields with validation</p>
         </div>
         <div class="p-6 space-y-6">
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">Basic Input</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">Basic Input</h3>
                 <div class="max-w-md">
                     @await Html.PartialAsync("Components/_FormInput", Model.BasicInput)
                 </div>
             </div>
 
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">Input Sizes</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">Input Sizes</h3>
                 <div class="max-w-md space-y-4">
                     @foreach (var input in Model.InputSizes)
                     {
@@ -217,14 +217,14 @@
             </div>
 
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">Input With Icon</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">Input With Icon</h3>
                 <div class="max-w-md">
                     @await Html.PartialAsync("Components/_FormInput", Model.InputWithIcon)
                 </div>
             </div>
 
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">Validation States</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">Validation States</h3>
                 <div class="max-w-md space-y-4">
                     @foreach (var input in Model.InputValidationStates)
                     {
@@ -238,26 +238,26 @@
     <!-- 6. FORM SELECTS -->
     <section class="bg-bg-secondary border border-border-primary rounded-lg overflow-hidden">
         <div class="px-6 py-4 border-b border-border-primary">
-            <h3 class="text-lg font-semibold text-text-primary">Form Selects</h3>
+            <h2 class="text-lg font-semibold text-text-primary">Form Selects</h2>
             <p class="text-sm text-text-secondary mt-1">Dropdown selection fields</p>
         </div>
         <div class="p-6 space-y-6">
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">Basic Select</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">Basic Select</h3>
                 <div class="max-w-md">
                     @await Html.PartialAsync("Components/_FormSelect", Model.BasicSelect)
                 </div>
             </div>
 
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">Select With Option Groups</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">Select With Option Groups</h3>
                 <div class="max-w-md">
                     @await Html.PartialAsync("Components/_FormSelect", Model.SelectWithGroups)
                 </div>
             </div>
 
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">Validation States</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">Validation States</h3>
                 <div class="max-w-md space-y-4">
                     @foreach (var select in Model.SelectValidationStates)
                     {
@@ -271,12 +271,12 @@
     <!-- 5b. FORM INPUT ATTRIBUTES AND NATIVE VALIDATION -->
     <section id="input-attributes" class="bg-bg-secondary border border-border-primary rounded-lg overflow-hidden">
         <div class="px-6 py-4 border-b border-border-primary">
-            <h3 class="text-lg font-semibold text-text-primary">Form Input Attributes</h3>
+            <h2 class="text-lg font-semibold text-text-primary">Form Input Attributes</h2>
             <p class="text-sm text-text-secondary mt-1"><code>Autocomplete</code>, <code>InputMode</code>, <code>Min</code>, <code>Max</code>, <code>Step</code>, <code>Pattern</code> and <code>DescribedBy</code> on <code>_FormInput</code>, plus the validation classes that ASP.NET tag helpers and jQuery validation add on their own</p>
         </div>
         <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-6">
             <div class="space-y-4">
-                <h4 class="text-sm font-semibold text-text-primary">Typed and constrained fields</h4>
+                <h3 class="text-sm font-semibold text-text-primary">Typed and constrained fields</h3>
                 @foreach (var input in Model.InputAttributeExamples)
                 {
                     @await Html.PartialAsync("Components/_FormInput", input)
@@ -288,7 +288,7 @@
             </div>
 
             <div class="space-y-4">
-                <h4 class="text-sm font-semibold text-text-primary">Native validation classes</h4>
+                <h3 class="text-sm font-semibold text-text-primary">Native validation classes</h3>
                 <p class="text-xs text-text-secondary">A field that carries utility borders still turns red: the selectors name the element. These are plain inputs, not the partial.</p>
                 <div class="space-y-1.5">
                     <label for="native-error" class="form-label block">Plain <code>.form-input</code> marked invalid</label>
@@ -319,7 +319,7 @@
     <!-- 6b. TEXTAREA -->
     <section id="textarea" class="bg-bg-secondary border border-border-primary rounded-lg overflow-hidden">
         <div class="px-6 py-4 border-b border-border-primary">
-            <h3 class="text-lg font-semibold text-text-primary">Form Textarea</h3>
+            <h2 class="text-lg font-semibold text-text-primary">Form Textarea</h2>
             <p class="text-sm text-text-secondary mt-1"><code>_FormTextarea</code>: label, help, validation states, rows, maxlength and <code>dir="auto"</code></p>
         </div>
         <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-5">
@@ -333,20 +333,20 @@
     <!-- 6c. RADIO CARDS -->
     <section id="radio-cards" class="bg-bg-secondary border border-border-primary rounded-lg overflow-hidden">
         <div class="px-6 py-4 border-b border-border-primary">
-            <h3 class="text-lg font-semibold text-text-primary">Radio Cards</h3>
+            <h2 class="text-lg font-semibold text-text-primary">Radio Cards</h2>
             <p class="text-sm text-text-secondary mt-1"><code>_RadioCardGroup</code> and <code>_RadioCard</code>: real radios, visually hidden but focusable. Tab to the group, arrow keys to choose; the card shows focus, selection (with a dot, not colour alone) and disabled</p>
         </div>
         <div class="p-6 space-y-8">
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">Selected and disabled</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">Selected and disabled</h3>
                 <partial name="Components/_RadioCardGroup" model="Model.RadioCardsDefault" />
             </div>
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">With icons, three columns, nothing selected</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">With icons, three columns, nothing selected</h3>
                 <partial name="Components/_RadioCardGroup" model="Model.RadioCardsIcons" />
             </div>
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">Invalid</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">Invalid</h3>
                 <partial name="Components/_RadioCardGroup" model="Model.RadioCardsInvalid" />
             </div>
         </div>
@@ -355,19 +355,19 @@
     <!-- 6d. TOGGLES -->
     <section id="toggles" class="bg-bg-secondary border border-border-primary rounded-lg overflow-hidden">
         <div class="px-6 py-4 border-b border-border-primary">
-            <h3 class="text-lg font-semibold text-text-primary">Toggle Switch</h3>
+            <h2 class="text-lg font-semibold text-text-primary">Toggle Switch</h2>
             <p class="text-sm text-text-secondary mt-1"><code>_FormToggle</code> on the <code>.toggle</code> classes: <code>role="switch"</code>, a described label, and a hidden <code>false</code> so an unchecked switch posts <code>false</code> instead of nothing</p>
         </div>
         <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-6">
             <div class="space-y-4">
-                <h4 class="text-sm font-semibold text-text-primary">States</h4>
+                <h3 class="text-sm font-semibold text-text-primary">States</h3>
                 @foreach (var toggle in Model.ToggleStates)
                 {
                     <partial name="Components/_FormToggle" model="toggle" />
                 }
             </div>
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">What a form posts</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">What a form posts</h3>
                 <form id="toggle-demo" class="space-y-4" novalidate>
                     @foreach (var toggle in Model.ToggleFormDemo)
                     {
@@ -383,12 +383,12 @@
     <!-- 7. ALERTS -->
     <section class="bg-bg-secondary border border-border-primary rounded-lg overflow-hidden">
         <div class="px-6 py-4 border-b border-border-primary">
-            <h3 class="text-lg font-semibold text-text-primary">Alerts</h3>
+            <h2 class="text-lg font-semibold text-text-primary">Alerts</h2>
             <p class="text-sm text-text-secondary mt-1">Contextual feedback messages</p>
         </div>
         <div class="p-6 space-y-6">
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">Alert Variants</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">Alert Variants</h3>
                 <div class="space-y-4">
                     @foreach (var alert in Model.AlertVariants)
                     {
@@ -398,7 +398,7 @@
             </div>
 
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">Dismissible Alerts</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">Dismissible Alerts</h3>
                 <div class="space-y-4">
                     @foreach (var alert in Model.AlertDismissible)
                     {
@@ -408,7 +408,7 @@
             </div>
 
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-1">Toasts</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-1">Toasts</h3>
                 <p class="text-sm text-text-secondary mb-3">Action results. <code>toast.success(msg)</code> in scripts, <code>TempData.SetSuccessToast(msg)</code> in page handlers. Errors stay until dismissed; a repeat nudges the toast already on screen.</p>
                 <div class="flex flex-wrap gap-2">
                     <button type="button" class="btn btn-secondary" data-demo-toast="success">Success</button>
@@ -424,13 +424,13 @@
     <!-- 8. CONFIRMATION DIALOGS -->
     <section id="modals" class="bg-bg-secondary border border-border-primary rounded-lg overflow-hidden">
         <div class="px-6 py-4 border-b border-border-primary">
-            <h3 class="text-lg font-semibold text-text-primary">Modals</h3>
+            <h2 class="text-lg font-semibold text-text-primary">Modals</h2>
             <p class="text-sm text-text-secondary mt-1">One layer, <code>quickActions</code>: enter and exit motion (none under reduced motion), scroll lock, the page behind marked <code>inert</code>, a focus trap, Escape, focus returned to the opener, and stacking. Server-rendered partials and a Promise-based API share it</p>
         </div>
         <div class="p-6 space-y-8">
             <!-- Server-Rendered Confirmation Modals -->
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-1">Server-rendered confirmation</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-1">Server-rendered confirmation</h3>
                 <p class="text-xs text-text-secondary mb-3"><code>_ConfirmationModal</code>, opened with <code>quickActions.showConfirmationModal(id)</code>. Its form posts over fetch to <code>form.action</code> with the handler in the URL. Info, warning and danger variants:</p>
                 <div class="flex flex-wrap gap-3">
                     <button type="button" data-show-modal="showcase-info-modal" class="btn btn-accent">Info confirmation</button>
@@ -443,7 +443,7 @@
             </div>
 
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-1">Handler outcomes</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-1">Handler outcomes</h3>
                 <p class="text-xs text-text-secondary mb-3">A JSON answer closes the modal with a toast (the variants above). A <strong>redirect</strong> answer is not followed, so its TempData toast survives to the reloaded page. A <strong>failure</strong> keeps the modal open and re-enables the button.</p>
                 <div class="flex flex-wrap gap-3">
                     <button type="button" data-show-modal="showcase-redirect-modal" class="btn btn-secondary">Handler that redirects</button>
@@ -455,7 +455,7 @@
 
             <!-- Typed Confirmation Modal -->
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-1">Typed confirmation</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-1">Typed confirmation</h3>
                 <p class="text-xs text-text-secondary mb-3"><code>_TypedConfirmationModal</code> for bulk or irreversible actions. It needs only <code>quick-actions.js</code>: this page does not load the Settings page script. The confirm button unlocks when the phrase matches.</p>
                 <button type="button" data-show-modal="showcase-typed-modal" class="btn btn-danger">Typed confirmation (type DELETE)</button>
                 @await Html.PartialAsync("Components/_TypedConfirmationModal", Model.TypedConfirmation)
@@ -463,7 +463,7 @@
 
             <!-- Stacking -->
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-1">Stacking and custom dialogs</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-1">Stacking and custom dialogs</h3>
                 <p class="text-xs text-text-secondary mb-3"><code>quickActions.openDialog(element)</code> gives any dialog element the same behaviour. A dialog opened from inside another sits on top; Escape closes the top one, and focus goes back to the button that opened it.</p>
                 <button type="button" data-show-dialog="stack-demo-dialog" class="btn btn-secondary">Open a dialog that opens another</button>
 
@@ -488,7 +488,7 @@
 
             <!-- JS-Driven Confirm -->
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-1">Promise-based dialogs</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-1">Promise-based dialogs</h3>
                 <p class="text-xs text-text-secondary mb-3">Built from script: <code>confirm</code> and <code>typedConfirm</code> resolve <code>true</code> or <code>false</code>, <code>alert</code> resolves when dismissed. Cancel is focused first on confirm.</p>
                 <div class="flex flex-wrap items-center gap-3">
                     <button type="button" data-demo-dialog="confirm" class="btn btn-accent">confirm()</button>
@@ -519,7 +519,7 @@ const deleted = await quickActions.typedConfirm({
     <!-- 9. CARDS -->
     <section class="bg-bg-secondary border border-border-primary rounded-lg overflow-hidden">
         <div class="px-6 py-4 border-b border-border-primary">
-            <h3 class="text-lg font-semibold text-text-primary">Cards</h3>
+            <h2 class="text-lg font-semibold text-text-primary">Cards</h2>
             <p class="text-sm text-text-secondary mt-1">Content containers with various styles</p>
         </div>
         <div class="p-6">
@@ -543,7 +543,7 @@ const deleted = await quickActions.typedConfirm({
     <!-- 10. EMPTY STATES -->
     <section class="bg-bg-secondary border border-border-primary rounded-lg overflow-hidden">
         <div class="px-6 py-4 border-b border-border-primary">
-            <h3 class="text-lg font-semibold text-text-primary">Empty States</h3>
+            <h2 class="text-lg font-semibold text-text-primary">Empty States</h2>
             <p class="text-sm text-text-secondary mt-1">Helpful placeholders for empty content</p>
         </div>
         <div class="p-6 space-y-8">
@@ -552,7 +552,7 @@ const deleted = await quickActions.typedConfirm({
                 @await Html.PartialAsync("Components/_EmptyState", empty)
             }
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">Icon and action variants</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">Icon and action variants</h3>
                 <p class="text-xs text-text-secondary mb-4"><code>IconSvgPath</code>, <code>PrimaryActionIconPath</code> (an empty string for none), <code>PrimaryActionAttributes</code>, <code>HeadingLevel</code>, <code>Announce</code> and <code>Id</code>.</p>
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     @foreach (var (title, variant) in Model.EmptyStateVariants)
@@ -566,7 +566,7 @@ const deleted = await quickActions.typedConfirm({
             </div>
 
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-1">Script twin: <code>EmptyState</code></h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-1">Script twin: <code>EmptyState</code></h3>
                 <p class="text-xs text-text-secondary mb-3"><code>wwwroot/js/empty-state.js</code> draws the same markup for regions a script fills. Text goes in as text, never as HTML.</p>
                 <div class="flex flex-wrap gap-2 mb-3">
                     <button type="button" class="btn btn-secondary btn-sm" data-demo-empty="plain">EmptyState.render</button>
@@ -581,40 +581,40 @@ const deleted = await quickActions.typedConfirm({
     <!-- 11. PAGINATION -->
     <section class="bg-bg-secondary border border-border-primary rounded-lg overflow-hidden">
         <div class="px-6 py-4 border-b border-border-primary">
-            <h3 class="text-lg font-semibold text-text-primary">Pagination</h3>
+            <h2 class="text-lg font-semibold text-text-primary">Pagination</h2>
             <p class="text-sm text-text-secondary mt-1">Navigation controls for paginated content</p>
         </div>
         <div class="p-6 space-y-8">
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">Full Style</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">Full Style</h3>
                 <div>
                     @await Html.PartialAsync("Components/_Pagination", Model.PaginationStyles[0])
                 </div>
             </div>
 
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">Simple Style</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">Simple Style</h3>
                 <div>
                     @await Html.PartialAsync("Components/_Pagination", Model.PaginationStyles[1])
                 </div>
             </div>
 
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">Compact Style</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">Compact Style</h3>
                 <div>
                     @await Html.PartialAsync("Components/_Pagination", Model.PaginationStyles[2])
                 </div>
             </div>
 
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">Bordered Style</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">Bordered Style</h3>
                 <div>
                     @await Html.PartialAsync("Components/_Pagination", Model.PaginationStyles[3])
                 </div>
             </div>
 
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-1">States</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-1">States</h3>
                 <p class="text-xs text-text-secondary mb-4">Previous and Next are links, or <code>span</code>s with <code>aria-disabled</code> at either end. The current page has <code>aria-current="page"</code>. Each landmark has its own label.</p>
                 <div class="space-y-6">
                     @foreach (var (title, note, state) in Model.PaginationStates)
@@ -633,12 +633,12 @@ const deleted = await quickActions.typedConfirm({
     <!-- SKELETONS -->
     <section id="skeletons" class="bg-bg-secondary border border-border-primary rounded-lg overflow-hidden">
         <div class="px-6 py-4 border-b border-border-primary">
-            <h3 class="text-lg font-semibold text-text-primary">Skeletons</h3>
+            <h2 class="text-lg font-semibold text-text-primary">Skeletons</h2>
             <p class="text-sm text-text-secondary mt-1">Placeholders for a region that loads after the page. <code>_Skeleton</code>, <code>_SkeletonCard</code>, <code>_SkeletonTable</code> and <code>_SkeletonLines</code> on the server; <code>Skeleton.show</code> from script, which waits 300ms so a fast load never flashes one</p>
         </div>
         <div class="p-6 space-y-8">
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">Shapes (<code>_Skeleton</code>)</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">Shapes (<code>_Skeleton</code>)</h3>
                 <div class="flex flex-wrap items-center gap-4">
                     <partial name="Components/_Skeleton" model='new SkeletonViewModel { Type = SkeletonType.AvatarSmall }' />
                     <partial name="Components/_Skeleton" model='new SkeletonViewModel { Type = SkeletonType.Avatar }' />
@@ -650,7 +650,7 @@ const deleted = await quickActions.typedConfirm({
             </div>
 
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">Cards (<code>_SkeletonCard</code>)</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">Cards (<code>_SkeletonCard</code>)</h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
                     <partial name="Components/_SkeletonCard" model='new SkeletonCardViewModel { Type = SkeletonCardType.Stats, Label = "Loading statistics" }' />
                     <partial name="Components/_SkeletonCard" model='new SkeletonCardViewModel { Type = SkeletonCardType.Server, ShowHeader = true }' />
@@ -663,17 +663,17 @@ const deleted = await quickActions.typedConfirm({
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div>
-                    <h4 class="text-sm font-semibold text-text-primary mb-3">Table (<code>_SkeletonTable</code>)</h4>
+                    <h3 class="text-sm font-semibold text-text-primary mb-3">Table (<code>_SkeletonTable</code>)</h3>
                     <partial name="Components/_SkeletonTable" model='new SkeletonTableViewModel { Rows = 4, Columns = 4, Label = "Loading users" }' />
                 </div>
                 <div>
-                    <h4 class="text-sm font-semibold text-text-primary mb-3">Lines (<code>_SkeletonLines</code>)</h4>
+                    <h3 class="text-sm font-semibold text-text-primary mb-3">Lines (<code>_SkeletonLines</code>)</h3>
                     <partial name="Components/_SkeletonLines" model='new SkeletonLinesViewModel { Lines = 4, Label = "Loading description" }' />
                 </div>
             </div>
 
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-1">Delayed, from script (<code>Skeleton.show</code>)</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-1">Delayed, from script (<code>Skeleton.show</code>)</h3>
                 <p class="text-xs text-text-secondary mb-3">The fast load finishes in 150ms and draws nothing. The slow load takes 1.5s, so the skeleton appears after 300ms, then the result replaces it. The region is <code>aria-busy</code> while loading.</p>
                 <div class="flex flex-wrap gap-2 mb-3">
                     <button type="button" class="btn btn-secondary btn-sm" data-demo-skeleton="fast">Fast load (no flash)</button>
@@ -690,12 +690,12 @@ const deleted = await quickActions.typedConfirm({
     <!-- UNSAVED CHANGES -->
     <section id="unsaved-changes" class="bg-bg-secondary border border-border-primary rounded-lg overflow-hidden">
         <div class="px-6 py-4 border-b border-border-primary">
-            <h3 class="text-lg font-semibold text-text-primary">Unsaved Changes</h3>
+            <h2 class="text-lg font-semibold text-text-primary">Unsaved Changes</h2>
             <p class="text-sm text-text-secondary mt-1"><code>data-unsaved-changes</code> on a form tracks it against how it loaded and warns before the page is left. Typing the old value back clears it; submitting is not a loss</p>
         </div>
         <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-8">
             <form id="unsaved-demo" method="post" action="#" data-unsaved-changes novalidate class="space-y-4">
-                <h4 class="text-sm font-semibold text-text-primary">Tracked form</h4>
+                <h3 class="text-sm font-semibold text-text-primary">Tracked form</h3>
                 <partial name="Components/_FormInput" model='new FormInputViewModel { Id = "unsaved-name", Name = "DisplayName", Label = "Display name", Value = "Ada Lovelace", Autocomplete = "off" }' />
                 <partial name="Components/_FormToggle" model='new FormToggleViewModel { Id = "unsaved-toggle", Name = "Active", Label = "Active", IsChecked = true }' />
                 <div class="space-y-1.5">
@@ -711,7 +711,7 @@ const deleted = await quickActions.typedConfirm({
             </form>
 
             <form id="unsaved-dirty-demo" method="post" action="#" data-unsaved-changes data-unsaved-dirty-on-load novalidate class="space-y-4">
-                <h4 class="text-sm font-semibold text-text-primary">Starts dirty (<code>data-unsaved-dirty-on-load</code>)</h4>
+                <h3 class="text-sm font-semibold text-text-primary">Starts dirty (<code>data-unsaved-dirty-on-load</code>)</h3>
                 <p class="text-xs text-text-secondary">For a form the server drew again after a failed validation: the input on screen is not saved yet.</p>
                 <partial name="Components/_FormInput" model='new FormInputViewModel { Id = "unsaved-email", Name = "Email", Label = "Email", Type = "email", Value = "not-an-email", ValidationState = ValidationState.Error, ValidationMessage = "Enter a valid email address.", Autocomplete = "email" }' />
                 <div class="flex flex-wrap items-center gap-3">
@@ -726,17 +726,17 @@ const deleted = await quickActions.typedConfirm({
     <!-- Search and filter chips -->
     <section id="filter-chips" class="bg-bg-secondary border border-border-primary rounded-lg overflow-hidden">
         <div class="px-6 py-4 border-b border-border-primary">
-            <h3 class="text-lg font-semibold text-text-primary">Search and Filter Chips</h3>
+            <h2 class="text-lg font-semibold text-text-primary">Search and Filter Chips</h2>
             <p class="text-sm text-text-secondary mt-1">The list-page rule: the search box is always visible and filters as you type (<code>data-filter-live</code>, 300ms), other filters sit in a collapsed panel, and what is applied shows as removable chips with Clear all</p>
         </div>
         <div class="p-6 space-y-6">
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-2"><code>_FilterSearch</code></h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-2"><code>_FilterSearch</code></h3>
                 <partial name="Components/_FilterSearch" model='new FilterSearchViewModel { Id = "demo-filter-search", Placeholder = "Search by username or ID", Label = "Search members" }' />
                 <p class="text-xs text-text-secondary">Inert here: <code>shared/filter-panel.js</code> is not loaded on the showcase, so typing does not reload the page.</p>
             </div>
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-2"><code>_ActiveFilterChips</code></h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-2"><code>_ActiveFilterChips</code></h3>
                 <partial name="Components/_ActiveFilterChips" model='new ActiveFilterChipsViewModel {
                     Chips = new List<ActiveFilterChip> {
                         new("Role: Moderator", "#remove-role"),
@@ -765,7 +765,7 @@ const deleted = await quickActions.typedConfirm({
     }
     <section id="page-header" class="bg-bg-secondary border border-border-primary rounded-lg overflow-hidden">
         <div class="px-6 py-4 border-b border-border-primary">
-            <h3 class="text-lg font-semibold text-text-primary">Page Header</h3>
+            <h2 class="text-lg font-semibold text-text-primary">Page Header</h2>
             <p class="text-sm text-text-secondary mt-1">
                 <code>_PageHeader</code>: every page's header. Top-level pages name their sidebar group in the eyebrow and have no
                 breadcrumb; the breadcrumb appears only more than one level below Home. The title is the page's only <code>&lt;h1&gt;</code>
@@ -774,14 +774,14 @@ const deleted = await quickActions.typedConfirm({
         </div>
         <div class="p-6 space-y-8">
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">Top-level page: eyebrow, title, subtitle</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">Top-level page: eyebrow, title, subtitle</h3>
                 <partial name="Components/_PageHeader" model='new PageHeaderViewModel {
                     HeadingLevel = 2, Eyebrow = "Administration", Title = "Logs",
                     Subtitle = "Messages the bot has logged and administrative actions taken in the portal"
                 }' />
             </div>
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">With a badge and actions (typed and free-form)</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">With a badge and actions (typed and free-form)</h3>
                 <partial name="Components/_PageHeader" model='new PageHeaderViewModel {
                     HeadingLevel = 2, Eyebrow = "Overview", Title = "Servers",
                     Subtitle = "Every Discord server the bot is connected to.",
@@ -794,7 +794,7 @@ const deleted = await quickActions.typedConfirm({
                 }' />
             </div>
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">Two levels deep: breadcrumb and a leading icon (the guild header)</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">Two levels deep: breadcrumb and a leading icon (the guild header)</h3>
                 <partial name="Components/_PageHeader" model='new PageHeaderViewModel {
                     HeadingLevel = 2, Breadcrumbs = demoCrumbs, Leading = demoLeading(null), Title = "Members",
                     Subtitle = "Everyone in the server, with roles and activity.",
@@ -802,7 +802,7 @@ const deleted = await quickActions.typedConfirm({
                 }' />
             </div>
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">Breadcrumb omitted one level below Home</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">Breadcrumb omitted one level below Home</h3>
                 <partial name="Components/_PageHeader" model='new PageHeaderViewModel {
                     HeadingLevel = 2, Title = "Commands",
                     Breadcrumbs = new List<BreadcrumbItem> { new() { Label = "Home", Url = "/" }, new() { Label = "Commands" } }
@@ -814,13 +814,13 @@ const deleted = await quickActions.typedConfirm({
     <!-- 12. NAVIGATION TABS -->
     <section class="bg-bg-secondary border border-border-primary rounded-lg overflow-hidden">
         <div class="px-6 py-4 border-b border-border-primary">
-            <h3 class="text-lg font-semibold text-text-primary">Navigation Tabs</h3>
+            <h2 class="text-lg font-semibold text-text-primary">Navigation Tabs</h2>
             <p class="text-sm text-text-secondary mt-1">Tab navigation with multiple styles and features</p>
         </div>
         <div class="p-6 space-y-8">
             <!-- Underline Style -->
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">Underline Style (Default)</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">Underline Style (Default)</h3>
                 <p class="text-xs text-text-tertiary mb-4">Minimal style with underline indicator. Best for content pages.</p>
                 @await Html.PartialAsync("Components/_NavTabs", Model.UnderlineTabs)
                 <div class="mt-4">
@@ -844,7 +844,7 @@ const deleted = await quickActions.typedConfirm({
 
             <!-- Pills Style -->
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">Pills Style</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">Pills Style</h3>
                 <p class="text-xs text-text-tertiary mb-4">Rounded background on active tab. Best for modals and compact spaces.</p>
                 @await Html.PartialAsync("Components/_NavTabs", Model.PillsTabs)
                 <div class="mt-4">
@@ -868,7 +868,7 @@ const deleted = await quickActions.typedConfirm({
 
             <!-- Bordered Style -->
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">Bordered Style</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">Bordered Style</h3>
                 <p class="text-xs text-text-tertiary mb-4">Full borders around tabs. Best for settings pages.</p>
                 @await Html.PartialAsync("Components/_NavTabs", Model.BorderedTabs)
                 <div class="mt-4">
@@ -892,7 +892,7 @@ const deleted = await quickActions.typedConfirm({
 
             <!-- With Icons -->
             <div>
-                <h4 class="text-sm font-semibold text-text-primary mb-3">With Icons and Short Labels</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-3">With Icons and Short Labels</h3>
                 <p class="text-xs text-text-tertiary mb-4">Icons swap from outline to solid when active. Short labels appear on narrow screens.</p>
                 @await Html.PartialAsync("Components/_NavTabs", Model.IconTabs)
                 <div class="mt-4">
@@ -919,7 +919,7 @@ const deleted = await quickActions.typedConfirm({
     <!-- Formatting and connection status -->
     <section class="bg-bg-secondary border border-border-primary rounded-lg overflow-hidden">
         <div class="px-6 py-4 border-b border-border-primary">
-            <h3 class="text-lg font-semibold text-text-primary">Formatting and Connection Status</h3>
+            <h2 class="text-lg font-semibold text-text-primary">Formatting and Connection Status</h2>
             <p class="text-sm text-text-secondary mt-1">Dates in the viewer's zone and locale, relative time, plurals, and the connection pill</p>
         </div>
         <div class="p-6 space-y-6">
@@ -948,7 +948,7 @@ const deleted = await quickActions.typedConfirm({
     <!-- Usage Instructions -->
     <section class="bg-bg-secondary rounded-lg overflow-hidden">
         <div class="px-6 py-4 border-b border-border-primary">
-            <h3 class="text-lg font-semibold text-text-primary">Usage</h3>
+            <h2 class="text-lg font-semibold text-text-primary">Usage</h2>
             <p class="text-sm text-text-secondary mt-1">How to use these components in your pages</p>
         </div>
         <div class="p-6">
@@ -957,7 +957,7 @@ const deleted = await quickActions.typedConfirm({
                     All components are available as partial views under <code class="px-2 py-1 bg-bg-tertiary rounded text-xs">Pages/Shared/Components/</code>.
                 </p>
 
-                <h4 class="text-sm font-semibold text-text-primary mb-2">Example Usage:</h4>
+                <h3 class="text-sm font-semibold text-text-primary mb-2">Example Usage:</h3>
                 <pre class="bg-bg-tertiary p-4 rounded-lg text-xs overflow-x-auto" tabindex="0"><code>@@await Html.PartialAsync("Components/_Button", new ButtonViewModel
 {
     Text = "Save Changes",
@@ -966,7 +966,7 @@ const deleted = await quickActions.typedConfirm({
     IconLeft = "M5 13l4 4L19 7"
 })</code></pre>
 
-                <h4 class="text-sm font-semibold text-text-primary mt-6 mb-2">ViewModels Location:</h4>
+                <h3 class="text-sm font-semibold text-text-primary mt-6 mb-2">ViewModels Location:</h3>
                 <p class="text-text-secondary">
                     All component ViewModels are located in <code class="px-2 py-1 bg-bg-tertiary rounded text-xs">ViewModels/Components/</code>
                     and should be imported with <code class="px-2 py-1 bg-bg-tertiary rounded text-xs">@@using DiscordBot.Bot.ViewModels.Components</code>.
