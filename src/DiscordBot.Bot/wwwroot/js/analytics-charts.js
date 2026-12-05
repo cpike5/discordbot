@@ -31,8 +31,8 @@
 
     // Whole class names, so Tailwind (which scans wwwroot/js) generates them.
     const HEAT_CLASSES = {
-        blue: ['bg-accent-blue/20', 'bg-accent-blue/40', 'bg-accent-blue/60', 'bg-accent-blue/80'],
-        orange: ['bg-accent-orange/20', 'bg-accent-orange/40', 'bg-accent-orange/60', 'bg-accent-orange/80']
+        blue: ['bg-accent-blue/10', 'bg-accent-blue/40', 'bg-accent-blue/60', 'bg-accent-blue/80'],
+        orange: ['bg-accent-orange/10', 'bg-accent-orange/40', 'bg-accent-orange/60', 'bg-accent-orange/80']
     };
 
     function formatApi() {

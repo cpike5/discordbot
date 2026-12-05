@@ -365,10 +365,10 @@ else
                                             var action = offender.EscalationPath[step];
                                             var (letter, colorClass) = action switch
                                             {
-                                                "Warn" => ("W", "bg-warning/20 text-warning"),
-                                                "Mute" => ("M", "bg-info/20 text-info"),
-                                                "Kick" => ("K", "bg-accent-orange/20 text-accent-orange"),
-                                                "Ban" => ("B", "bg-error/20 text-error"),
+                                                "Warn" => ("W", "bg-warning/10 text-warning"),
+                                                "Mute" => ("M", "bg-info/10 text-info"),
+                                                "Kick" => ("K", "bg-accent-orange/10 text-accent-orange"),
+                                                "Ban" => ("B", "bg-error/10 text-error"),
                                                 _ => ("N", "bg-bg-tertiary text-text-tertiary")
                                             };
                                             var actionName = action is "Warn" or "Mute" or "Kick" or "Ban" ? action : "Note";
@@ -401,19 +401,19 @@ else
                 <div class="flex flex-wrap items-center gap-4 text-xs text-text-tertiary">
                     <span class="font-medium text-text-secondary">Legend:</span>
                     <span class="flex items-center gap-1.5">
-                        <span class="w-5 h-5 rounded bg-warning/20 text-warning flex items-center justify-center text-[10px] font-semibold">W</span>
+                        <span class="w-5 h-5 rounded bg-warning/10 text-warning flex items-center justify-center text-[10px] font-semibold">W</span>
                         Warn
                     </span>
                     <span class="flex items-center gap-1.5">
-                        <span class="w-5 h-5 rounded bg-info/20 text-info flex items-center justify-center text-[10px] font-semibold">M</span>
+                        <span class="w-5 h-5 rounded bg-info/10 text-info flex items-center justify-center text-[10px] font-semibold">M</span>
                         Mute
                     </span>
                     <span class="flex items-center gap-1.5">
-                        <span class="w-5 h-5 rounded bg-accent-orange/20 text-accent-orange flex items-center justify-center text-[10px] font-semibold">K</span>
+                        <span class="w-5 h-5 rounded bg-accent-orange/10 text-accent-orange flex items-center justify-center text-[10px] font-semibold">K</span>
                         Kick
                     </span>
                     <span class="flex items-center gap-1.5">
-                        <span class="w-5 h-5 rounded bg-error/20 text-error flex items-center justify-center text-[10px] font-semibold">B</span>
+                        <span class="w-5 h-5 rounded bg-error/10 text-error flex items-center justify-center text-[10px] font-semibold">B</span>
                         Ban
                     </span>
                 </div>

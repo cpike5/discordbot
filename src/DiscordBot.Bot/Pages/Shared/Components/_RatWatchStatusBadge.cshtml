@@ -7,12 +7,12 @@
 @{
     var (pill, dot) = Model switch
     {
-        RatWatchStatus.Pending => ("bg-warning/20 text-warning", "bg-warning"),
-        RatWatchStatus.ClearedEarly => ("bg-success/20 text-success", "bg-success"),
-        RatWatchStatus.Voting => ("bg-accent-blue/20 text-accent-blue", "bg-accent-blue"),
-        RatWatchStatus.Guilty => ("bg-error/20 text-error", "bg-error"),
-        RatWatchStatus.NotGuilty => ("bg-success/20 text-success", "bg-success"),
-        RatWatchStatus.Cancelled => ("bg-error/20 text-error", "bg-error"),
+        RatWatchStatus.Pending => ("bg-warning/10 text-warning", "bg-warning"),
+        RatWatchStatus.ClearedEarly => ("bg-success/10 text-success", "bg-success"),
+        RatWatchStatus.Voting => ("bg-accent-blue/10 text-accent-blue", "bg-accent-blue"),
+        RatWatchStatus.Guilty => ("bg-error/10 text-error", "bg-error"),
+        RatWatchStatus.NotGuilty => ("bg-success/10 text-success", "bg-success"),
+        RatWatchStatus.Cancelled => ("bg-error/10 text-error", "bg-error"),
         _ => ("bg-bg-tertiary text-text-secondary", "bg-text-tertiary")
     };
 }

@@ -29,7 +29,7 @@
     @if (Model.Logs.Any())
     {
         <!-- Audit Log List -->
-        <div class="max-h-[400px] overflow-y-auto">
+        <div class="max-h-[400px] overflow-y-auto" tabindex="0" role="region" aria-label="Recent audit log entries">
             <ul class="divide-y divide-border-primary">
                 @foreach (var log in Model.Logs)
                 {

@@ -35,8 +35,8 @@ module.exports = {
     { pattern: /^(pagination|skeleton|empty-state|radio-card)$/ },
     { pattern: /^(badge|btn|alert|card|status-indicator|status-glass|kbd|surface|section-label|page-eyebrow)$/ },
     // Colour pairs composed from a variant name (`bg-@color/10 text-@color` in
-    // _QuickActionsCard and the confirmation modals, `bg-${color}/20` in quick-actions.js)
-    { pattern: /^(bg|text)-(accent-orange|accent-blue|accent-purple|success|warning|error|info)(\/(10|20))?$/ },
+    // _QuickActionsCard and the confirmation modals, `bg-${color}/10` in quick-actions.js)
+    { pattern: /^(bg|text)-(accent-orange|accent-blue|accent-purple|success|warning|error|info)(\/10)?$/ },
   ],
   theme: {
     extend: {

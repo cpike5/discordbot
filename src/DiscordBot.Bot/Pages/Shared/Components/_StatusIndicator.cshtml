@@ -42,10 +42,10 @@ else if (Model.DisplayStyle == DiscordBot.Bot.ViewModels.Components.StatusDispla
 {
     var badgeBgClass = Model.Status switch
     {
-        DiscordBot.Bot.ViewModels.Components.StatusType.Online => "bg-success/20 text-success",
-        DiscordBot.Bot.ViewModels.Components.StatusType.Idle => "bg-warning/20 text-warning",
-        DiscordBot.Bot.ViewModels.Components.StatusType.Busy => "bg-error/20 text-error",
-        _ => "bg-border-primary text-text-tertiary"
+        DiscordBot.Bot.ViewModels.Components.StatusType.Online => "bg-success/10 text-success",
+        DiscordBot.Bot.ViewModels.Components.StatusType.Idle => "bg-warning/10 text-warning",
+        DiscordBot.Bot.ViewModels.Components.StatusType.Busy => "bg-error/10 text-error",
+        _ => "bg-bg-tertiary text-text-secondary"
     };
     var badgeDotSize = "w-1.5 h-1.5";
 

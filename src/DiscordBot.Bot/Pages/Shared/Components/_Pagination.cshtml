@@ -51,6 +51,8 @@
         tag.Attributes["aria-label"] = label;
         if (disabled)
         {
+            // A span cannot carry a name; role="link" lets "Previous page" be announced as unavailable
+            tag.Attributes["role"] = "link";
             tag.Attributes["aria-disabled"] = "true";
         }
         else

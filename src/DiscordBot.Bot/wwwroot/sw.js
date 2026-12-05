@@ -5,7 +5,7 @@
  * are per-user and authenticated, and a stale moderation or guild view is worse than
  * none. What it does:
  *   - precaches the offline page and the app icons;
- *   - serves static assets (/css, /js, /images, /lib) from a runtime cache,
+ *   - serves static assets (/css, /js, /images, /lib, /fonts) from a runtime cache,
  *     cache-first when the URL is versioned by asp-append-version (?v=...), and
  *     stale-while-revalidate otherwise;
  *   - falls back to the offline page when a navigation fails.
@@ -14,7 +14,7 @@
  *
  * Bump CACHE_VERSION when the precache list or caching behaviour changes.
  */
-const CACHE_VERSION = 'v3';
+const CACHE_VERSION = 'v4';
 const PRECACHE = `discordbot-precache-${CACHE_VERSION}`;
 const RUNTIME = `discordbot-runtime-${CACHE_VERSION}`;
 const OFFLINE_URL = '/offline.html';
@@ -27,7 +27,7 @@ const PRECACHE_URLS = [
     '/images/icons/icon-512.png'
 ];
 
-const STATIC_PREFIXES = ['/css/', '/js/', '/images/', '/lib/'];
+const STATIC_PREFIXES = ['/css/', '/js/', '/images/', '/lib/', '/fonts/'];
 const BYPASS_PREFIXES = [
     '/api/', '/hubs/', '/account/', '/signin-', '/signout', '/health', '/metrics', '/swagger'
 ];

@@ -286,7 +286,7 @@
                 {
                     <li class="flex items-center justify-between p-2 rounded-lg @(entry.Rank <= 3 ? "bg-bg-tertiary" : "")">
                         <div class="flex items-center gap-3 min-w-0">
-                            <span class="w-8 h-8 shrink-0 flex items-center justify-center rounded-full text-sm font-bold @(entry.Rank == 1 ? "bg-warning/20 text-warning" : entry.Rank == 2 ? "bg-text-secondary/20 text-text-secondary" : entry.Rank == 3 ? "bg-accent-orange/20 text-accent-orange" : "bg-bg-tertiary text-text-tertiary")">
+                            <span class="w-8 h-8 shrink-0 flex items-center justify-center rounded-full text-sm font-bold @(entry.Rank == 1 ? "bg-warning/10 text-warning" : entry.Rank == 2 ? "bg-text-secondary/20 text-text-secondary" : entry.Rank == 3 ? "bg-accent-orange/10 text-accent-orange" : "bg-bg-tertiary text-text-tertiary")">
                                 <span class="sr-only">Rank </span>@entry.Rank
                             </span>
                             <span class="preview-trigger text-sm text-text-primary truncate" data-preview-type="user" data-user-id="@entry.UserId" data-context-guild-id="@Model.ViewModel.GuildId">@entry.Username</span>

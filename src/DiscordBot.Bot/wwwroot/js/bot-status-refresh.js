@@ -224,11 +224,11 @@
 
     // The banner's three looks. Whole class names, so Tailwind keeps them.
     const BANNER_TONES = {
-        online: { icon: 'text-success', iconBg: 'bg-success/20', badgeText: 'text-success', badgeBg: 'bg-success/20', dot: 'bg-success' },
-        offline: { icon: 'text-error', iconBg: 'bg-error/20', badgeText: 'text-error', badgeBg: 'bg-error/20', dot: 'bg-error' },
-        restarting: { icon: 'text-warning', iconBg: 'bg-warning/20', badgeText: 'text-warning', badgeBg: 'bg-warning/20', dot: 'bg-warning' }
+        online: { icon: 'text-success', iconBg: 'bg-success/10', badgeText: 'text-success', badgeBg: 'bg-success/10', dot: 'bg-success' },
+        offline: { icon: 'text-error', iconBg: 'bg-error/10', badgeText: 'text-error', badgeBg: 'bg-error/10', dot: 'bg-error' },
+        restarting: { icon: 'text-warning', iconBg: 'bg-warning/10', badgeText: 'text-warning', badgeBg: 'bg-warning/10', dot: 'bg-warning' }
     };
-    const ALL_TONE_CLASSES = ['text-success', 'bg-success/20', 'text-error', 'bg-error/20', 'text-warning', 'bg-warning/20', 'bg-success', 'bg-error', 'bg-warning'];
+    const ALL_TONE_CLASSES = ['text-success', 'bg-success/10', 'text-error', 'bg-error/10', 'text-warning', 'bg-warning/10', 'bg-success', 'bg-error', 'bg-warning'];
 
     function swapClasses(element, toneClasses) {
         if (!element) return;

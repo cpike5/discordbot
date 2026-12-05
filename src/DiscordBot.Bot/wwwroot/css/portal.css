@@ -162,7 +162,7 @@ body.portal-page {
     align-items: flex-start;
     gap: 0.5rem;
     margin-bottom: 0.5rem;
-    font-size: 0.813rem;
+    font-size: 0.8125rem;
     color: var(--color-text-secondary);
     line-height: 1.5;
 }
@@ -179,7 +179,7 @@ body.portal-page {
 }
 
 .landing-footer-text {
-    font-size: 0.813rem;
+    font-size: 0.8125rem;
     color: var(--color-text-secondary);
     line-height: 1.5;
 }
@@ -247,7 +247,7 @@ body.portal-page {
     }
 
     .landing-portal-badge {
-        font-size: 0.7rem;
+        font-size: 0.6875rem;
         padding: 0.25rem 0.625rem;
     }
 
@@ -871,7 +871,7 @@ body:not(.portal-fullscreen) .fullscreen-toolbar {
 .kbd-overlay {
     position: fixed;
     inset: 0;
-    z-index: 9999;
+    z-index: var(--z-modal);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -956,7 +956,7 @@ body:not(.portal-fullscreen) .fullscreen-toolbar {
 }
 
 .kbd-category {
-    font-size: 0.7rem;
+    font-size: 0.6875rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -997,12 +997,12 @@ body:not(.portal-fullscreen) .fullscreen-toolbar {
 }
 
 .kbd-plus {
-    font-size: 0.65rem;
+    font-size: 0.625rem;
     color: var(--color-text-secondary);
 }
 
 .kbd-desc {
-    font-size: 0.8rem;
+    font-size: 0.8125rem;
     color: var(--color-text-secondary);
     text-align: right;
 }

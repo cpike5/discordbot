@@ -21,6 +21,7 @@ test('versioned static assets are cache-first', () => {
 test('unversioned static assets are stale-while-revalidate', () => {
     assert.equal(classifyRequest(req('/images/logo.svg'), ORIGIN), 'static');
     assert.equal(classifyRequest(req('/lib/signalr/signalr.min.js'), ORIGIN), 'static');
+    assert.equal(classifyRequest(req('/fonts/dm-sans-latin-opsz-normal.woff2'), ORIGIN), 'static');
 });
 
 test('API, SignalR, auth, and health requests are never intercepted', () => {

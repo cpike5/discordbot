@@ -301,7 +301,7 @@ else
                         {
                             var user = Model.ViewModel.TopContributors[i];
                             var rank = i + 1;
-                            var rankBadgeClass = rank == 1 ? "bg-warning/20 text-warning" : rank <= 3 ? "bg-accent-orange/20 text-accent-orange" : "bg-bg-tertiary text-text-tertiary";
+                            var rankBadgeClass = rank == 1 ? "bg-warning/10 text-warning" : rank <= 3 ? "bg-accent-orange/10 text-accent-orange" : "bg-bg-tertiary text-text-tertiary";
                             <tr class="hover:bg-bg-hover transition-colors">
                                 <td class="px-5 py-4">
                                     <span class="inline-flex items-center justify-center w-8 h-8 rounded-full @rankBadgeClass font-bold text-sm">@rank</span>

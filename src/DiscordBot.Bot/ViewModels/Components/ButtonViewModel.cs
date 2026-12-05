@@ -29,7 +29,7 @@ public enum ButtonVariant
 
 public enum ButtonSize
 {
-    Small,      // py-1.5 px-3 text-xs
-    Medium,     // py-2.5 px-5 text-sm (default)
-    Large       // py-3 px-6 text-base
+    Small,      // .btn-sm
+    Medium,     // .btn (default)
+    Large       // .btn-lg
 }

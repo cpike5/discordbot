@@ -373,7 +373,7 @@
 .nav-tabs-error-icon {
     width: 3rem;
     height: 3rem;
-    color: var(--color-accent-red);
+    color: var(--color-error);
     flex-shrink: 0;
 }
 

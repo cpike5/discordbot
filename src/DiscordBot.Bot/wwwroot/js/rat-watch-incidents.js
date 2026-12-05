@@ -21,12 +21,12 @@
     'use strict';
 
     const STATUS_CLASSES = {
-        Guilty: 'bg-error/20 text-error',
-        NotGuilty: 'bg-success/20 text-success',
-        Voting: 'bg-accent-blue/20 text-accent-blue',
-        Pending: 'bg-warning/20 text-warning',
-        ClearedEarly: 'bg-success/20 text-success',
-        Cancelled: 'bg-error/20 text-error'
+        Guilty: 'bg-error/10 text-error',
+        NotGuilty: 'bg-success/10 text-success',
+        Voting: 'bg-accent-blue/10 text-accent-blue',
+        Pending: 'bg-warning/10 text-warning',
+        ClearedEarly: 'bg-success/10 text-success',
+        Cancelled: 'bg-error/10 text-error'
     };
     const STATUS_DEFAULT = 'bg-bg-tertiary text-text-secondary';
 

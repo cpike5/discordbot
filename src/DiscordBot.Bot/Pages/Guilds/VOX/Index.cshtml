@@ -122,10 +122,10 @@ else
             var groupName = group.ToString().ToUpperInvariant();
             var (bgClass, textClass) = group switch
             {
-                VoxClipGroup.Vox => ("bg-accent-blue/20", "text-accent-blue"),
-                VoxClipGroup.Fvox => ("bg-accent-orange/20", "text-accent-orange"),
-                VoxClipGroup.Hgrunt => ("bg-success/20", "text-success"),
-                _ => ("bg-accent-blue/20", "text-accent-blue")
+                VoxClipGroup.Vox => ("bg-accent-blue/10", "text-accent-blue"),
+                VoxClipGroup.Fvox => ("bg-accent-orange/10", "text-accent-orange"),
+                VoxClipGroup.Hgrunt => ("bg-success/10", "text-success"),
+                _ => ("bg-accent-blue/10", "text-accent-blue")
             };
 
             <div class="bg-bg-secondary border border-border-primary rounded-lg p-5 hover:border-border-focus transition-colors">
@@ -221,10 +221,10 @@ else
                         {
                             var groupBadgeColor = clip.Group switch
                             {
-                                VoxClipGroup.Vox => "bg-accent-blue/20 text-accent-blue",
-                                VoxClipGroup.Fvox => "bg-accent-orange/20 text-accent-orange",
-                                VoxClipGroup.Hgrunt => "bg-success/20 text-success",
-                                _ => "bg-accent-blue/20 text-accent-blue"
+                                VoxClipGroup.Vox => "bg-accent-blue/10 text-accent-blue",
+                                VoxClipGroup.Fvox => "bg-accent-orange/10 text-accent-orange",
+                                VoxClipGroup.Hgrunt => "bg-success/10 text-success",
+                                _ => "bg-accent-blue/10 text-accent-blue"
                             };
 
                             <tr class="hover:bg-bg-hover transition-colors">

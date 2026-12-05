@@ -269,7 +269,7 @@
 /* Portal tab subtitles */
 .tab-panel-portal .tab-subtitle {
     display: block;
-    font-size: 0.65rem;
+    font-size: 0.625rem;
     color: var(--color-text-tertiary);
     font-weight: 400;
     margin-top: 0.125rem;

@@ -93,6 +93,15 @@
                 return;
             }
 
+            // aria-controls must name an element that exists. Ajax panels are created on first
+            // load and in-page panels are the page's to provide, so drop references to panels
+            // that are not in the DOM; loadAjaxContent restores the attribute when it creates one.
+            tablist.querySelectorAll('[role="tab"][aria-controls]').forEach(tab => {
+                if (!document.getElementById(tab.getAttribute('aria-controls'))) {
+                    tab.removeAttribute('aria-controls');
+                }
+            });
+
             const tabs = tablist.querySelectorAll(instance.config.tabSelector);
             if (tabs.length === 0) {
                 console.warn('NavTabs: No tabs found in container:', containerId);
@@ -495,6 +504,9 @@
 
                 // Append after the nav tabs container
                 instance.containerElement.insertAdjacentElement('afterend', panel);
+
+                const tabElement = document.getElementById(`${instance.containerId}-tab-${tabId}`);
+                if (tabElement) tabElement.setAttribute('aria-controls', panel.id);
             }
 
             // Show only this panel

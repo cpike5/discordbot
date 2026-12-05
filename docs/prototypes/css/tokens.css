@@ -1,157 +1,368 @@
-/**
- * Design System Tokens
- * CSS Custom Properties for the Discord Bot Admin UI
- *
- * These tokens define the foundational design values used throughout the application.
- * They are referenced by Tailwind config and can be used directly in CSS.
- */
+/* =============================================================================
+   PROTOTYPE TOKENS — a copy of the live "Graphite" tokens
+   -----------------------------------------------------------------------------
+   The :root and [data-theme="purple-dusk"] blocks below are copied verbatim from
+   src/DiscordBot.Bot/wwwroot/css/site.css, so a prototype shows the colours and
+   type the product ships. Do not edit them here: change site.css, then copy the
+   two blocks across. PrototypeTokensTests fails when they drift.
+
+   The last block holds prototype-only helpers (spacing, type steps, leading) that
+   the app takes from Tailwind instead.
+   ============================================================================= */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../../../src/DiscordBot.Bot/wwwroot/fonts/bricolage-grotesque-latin-opsz-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../../../src/DiscordBot.Bot/wwwroot/fonts/bricolage-grotesque-latin-ext-opsz-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("../../../src/DiscordBot.Bot/wwwroot/fonts/dm-sans-latin-opsz-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("../../../src/DiscordBot.Bot/wwwroot/fonts/dm-sans-latin-ext-opsz-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("../../../src/DiscordBot.Bot/wwwroot/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("../../../src/DiscordBot.Bot/wwwroot/fonts/jetbrains-mono-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
 
 :root {
-  /* ==========================================
-     BACKGROUND COLORS
-     ========================================== */
-  --color-bg-primary: #1d2022;
-  --color-bg-secondary: #262a2d;
-  --color-bg-tertiary: #2f3336;
-  --color-bg-hover: #363a3e;
+  /* Typography */
+  --font-display: "Bricolage Grotesque", "Segoe UI Variable Display", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
-  /* ==========================================
-     TEXT COLORS
-     ========================================== */
-  --color-text-primary: #d7d3d0;
-  --color-text-secondary: #a8a5a3;
-  --color-text-tertiary: #7a7876;
-  --color-text-inverse: #1d2022;
+  /* Layout */
+  --navbar-height: 56px;
+  --sidebar-width: 260px;
+  --sidebar-collapsed-width: 68px;
+  --content-max-width: 1440px;
 
-  /* ==========================================
-     ACCENT COLORS - ORANGE
-     ========================================== */
-  --color-accent-orange: #cb4e1b;
-  --color-accent-orange-hover: #e5591f;
-  --color-accent-orange-active: #b04517;
-  --color-accent-orange-muted: rgba(203, 78, 27, 0.2);
+  /* Radii — controls are tight, panels are soft, pills are round */
+  --radius-xs: 3px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-pill: 999px;
 
-  /* ==========================================
-     ACCENT COLORS - BLUE
-     ========================================== */
-  --color-accent-blue: #098ecf;
-  --color-accent-blue-hover: #0ba3ea;
-  --color-accent-blue-active: #0879b3;
-  --color-accent-blue-muted: rgba(9, 142, 207, 0.2);
+  /* Motion */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 120ms;
+  --transition-fast: var(--duration-fast) var(--ease-out-quart);
+  --transition-normal: 180ms var(--ease-out-quart);
+  --transition-smooth: 260ms var(--ease-out-expo);
+  --transition-enter: 320ms var(--ease-out-expo);
 
-  /* ==========================================
-     SEMANTIC COLORS - SUCCESS
-     ========================================== */
-  --color-success: #10b981;
-  --color-success-bg: rgba(16, 185, 129, 0.1);
-  --color-success-border: rgba(16, 185, 129, 0.3);
-
-  /* ==========================================
-     SEMANTIC COLORS - WARNING
-     ========================================== */
-  --color-warning: #f59e0b;
-  --color-warning-bg: rgba(245, 158, 11, 0.1);
-  --color-warning-border: rgba(245, 158, 11, 0.3);
-
-  /* ==========================================
-     SEMANTIC COLORS - ERROR
-     ========================================== */
-  --color-error: #ef4444;
-  --color-error-bg: rgba(239, 68, 68, 0.1);
-  --color-error-border: rgba(239, 68, 68, 0.3);
-
-  /* ==========================================
-     SEMANTIC COLORS - INFO
-     ========================================== */
-  --color-info: #06b6d4;
-  --color-info-bg: rgba(6, 182, 212, 0.1);
-  --color-info-border: rgba(6, 182, 212, 0.3);
-
-  /* ==========================================
-     BORDER COLORS
-     ========================================== */
-  --color-border-primary: #3f4447;
-  --color-border-secondary: #2f3336;
-  --color-border-focus: #098ecf;
-
-  /* ==========================================
-     SPACING SCALE
-     Based on 4px grid
-     ========================================== */
-  --space-0: 0;
-  --space-1: 0.25rem;  /* 4px */
-  --space-2: 0.5rem;   /* 8px */
-  --space-3: 0.75rem;  /* 12px */
-  --space-4: 1rem;     /* 16px */
-  --space-5: 1.25rem;  /* 20px */
-  --space-6: 1.5rem;   /* 24px */
-  --space-8: 2rem;     /* 32px */
-  --space-10: 2.5rem;  /* 40px */
-  --space-12: 3rem;    /* 48px */
-  --space-16: 4rem;    /* 64px */
-  --space-20: 5rem;    /* 80px */
-  --space-24: 6rem;    /* 96px */
-
-  /* ==========================================
-     TYPOGRAPHY
-     ========================================== */
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
-
-  /* Font Sizes */
-  --text-xs: 0.75rem;    /* 12px */
-  --text-sm: 0.875rem;   /* 14px */
-  --text-base: 1rem;     /* 16px */
-  --text-lg: 1.125rem;   /* 18px */
-  --text-xl: 1.25rem;    /* 20px */
-  --text-2xl: 1.5rem;    /* 24px */
-  --text-3xl: 1.875rem;  /* 30px */
-  --text-4xl: 2.25rem;   /* 36px */
-
-  /* Line Heights */
-  --leading-none: 1;
-  --leading-tight: 1.25;
-  --leading-snug: 1.375;
-  --leading-normal: 1.5;
-  --leading-relaxed: 1.625;
-  --leading-loose: 2;
-
-  /* ==========================================
-     BORDER RADIUS
-     ========================================== */
-  --radius-none: 0;
-  --radius-sm: 0.125rem;  /* 2px */
-  --radius-md: 0.375rem;  /* 6px */
-  --radius-lg: 0.5rem;    /* 8px */
-  --radius-xl: 0.75rem;   /* 12px */
-  --radius-2xl: 1rem;     /* 16px */
-  --radius-full: 9999px;
-
-  /* ==========================================
-     SHADOWS
-     ========================================== */
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-
-  /* ==========================================
-     TRANSITIONS
-     ========================================== */
-  --transition-fast: 150ms ease-out;
-  --transition-normal: 200ms ease-out;
-  --transition-slow: 300ms ease-out;
-
-  /* ==========================================
-     Z-INDEX SCALE
-     ========================================== */
-  --z-dropdown: 100;
-  --z-sticky: 200;
+  /* Z-index layers */
   --z-fixed: 300;
+  --z-grain: 2000;        /* the film grain sits over everything, and takes no pointer events */
+  --z-skip-link: 2100;    /* above every overlay, so it is always reachable */
   --z-modal-backdrop: 1000;
   --z-modal: 1001;
   --z-popover: 1100;
   --z-tooltip: 1200;
   --z-toast: 1300;
+  --z-notification: 1300;
+
+  /* Safe-area insets (notches, rounded corners, the home indicator). The layouts set
+     viewport-fit=cover, so the shell pads itself with these; they are 0 elsewhere. */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  /* Canvas grain (0 disables) */
+  --grain-opacity: 0.035;
+
+  /* ---- Graphite (default) ------------------------------------------------ */
+  /* Native controls, scrollbars and form autofill follow the theme */
+  color-scheme: dark;
+
+  /* Surfaces */
+  --color-bg-primary: #0f1114;      --color-bg-primary-rgb: 15, 17, 20;
+  --color-bg-secondary: #16191d;    --color-bg-secondary-rgb: 22, 25, 29;
+  --color-bg-tertiary: #1c2025;     --color-bg-tertiary-rgb: 28, 32, 37;
+  --color-bg-hover: #23282e;        --color-bg-hover-rgb: 35, 40, 46;
+  --color-bg-inset: #0b0d0f;        --color-bg-inset-rgb: 11, 13, 15;
+
+  /* Text */
+  --color-text-primary: #e7e4df;    --color-text-primary-rgb: 231, 228, 223;
+  --color-text-secondary: #a09c96;  --color-text-secondary-rgb: 160, 156, 150;
+  --color-text-tertiary: #8b8883;   --color-text-tertiary-rgb: 139, 136, 131;
+  --color-text-placeholder: #87837d; --color-text-placeholder-rgb: 135, 131, 125;
+  --color-text-inverse: #ffffff;
+  /* Text on a warning fill. Warning is a light colour in every theme, so its text is dark. */
+  --color-on-warning: #1a1205;
+
+  /* Ember — the one accent. Selected, active, primary. */
+  --color-accent-orange: #e6602b;        --color-accent-orange-rgb: 230, 96, 43;
+  --color-accent-orange-hover: #f2703a;  --color-accent-orange-hover-rgb: 242, 112, 58;
+  --color-accent-orange-active: #c9501f; --color-accent-orange-active-rgb: 201, 80, 31;
+  --color-accent-orange-muted: rgba(230, 96, 43, 0.14);
+  --color-accent-orange-fill: #c9501f;    --color-accent-orange-fill-rgb: 201, 80, 31;
+  --color-accent-orange-fill-hover: #b8461a;  --color-accent-orange-fill-hover-rgb: 184, 70, 26;
+  --color-accent-orange-fill-active: #a33d15;  --color-accent-orange-fill-active-rgb: 163, 61, 21;
+
+  /* Signal blue — links, information, focus. Cooler and quieter than ember. */
+  --color-accent-blue: #3d9ad6;          --color-accent-blue-rgb: 61, 154, 214;
+  --color-accent-blue-hover: #58ace2;    --color-accent-blue-hover-rgb: 88, 172, 226;
+  --color-accent-blue-active: #2c82b9;   --color-accent-blue-active-rgb: 44, 130, 185;
+  --color-accent-blue-muted: rgba(61, 154, 214, 0.16);
+  --color-accent-purple: #9b7bea;        --color-accent-purple-rgb: 155, 123, 234;
+  --color-accent-blue-fill: #257ab1;      --color-accent-blue-fill-rgb: 37, 122, 177;
+  --color-accent-blue-fill-hover: #226fa0;  --color-accent-blue-fill-hover-rgb: 34, 111, 160;
+  --color-accent-blue-fill-active: #1f6693;  --color-accent-blue-fill-active-rgb: 31, 102, 147;
+  --color-accent-purple-fill: #8058e4;    --color-accent-purple-fill-rgb: 128, 88, 228;
+  --color-accent-purple-fill-hover: #764be2;  --color-accent-purple-fill-hover-rgb: 118, 75, 226;
+  --color-accent-purple-fill-active: #6c3de0;  --color-accent-purple-fill-active-rgb: 108, 61, 224;
+
+  /* Semantic */
+  --color-success: #2fbf7f;        --color-success-rgb: 47, 191, 127;
+  --color-success-hover: #27a66d;  --color-success-hover-rgb: 39, 166, 109;
+  --color-success-active: #208a5a; --color-success-active-rgb: 32, 138, 90;
+  --color-warning: #f0a323;        --color-warning-rgb: 240, 163, 35;
+  --color-warning-hover: #d98f16;  --color-warning-hover-rgb: 217, 143, 22;
+  --color-warning-active: #b87812; --color-warning-active-rgb: 184, 120, 18;
+  --color-error: #f25a5a;          --color-error-rgb: 242, 90, 90;
+  --color-error-hover: #d94040;    --color-error-hover-rgb: 217, 64, 64;
+  --color-error-active: #b93434;   --color-error-active-rgb: 185, 52, 52;
+  --color-info: #2fb3cc;           --color-info-rgb: 47, 179, 204;
+  --color-info-hover: #279cb2;     --color-info-hover-rgb: 39, 156, 178;
+  --color-info-active: #1f8093;    --color-info-active-rgb: 31, 128, 147;
+
+  /* Fills carry white text (warning carries --color-on-warning), so they are
+     darker than the inks above, which are tuned for text on the surfaces.
+     Tailwind maps bg-* utilities to the fills (tailwind.config.js), and tints
+     are made from the fill. tests/…/Styles/DesignTokenContrastTests checks both. */
+  --color-success-fill: #208357;          --color-success-fill-rgb: 32, 131, 87;
+  --color-success-fill-hover: #1d774f;    --color-success-fill-hover-rgb: 29, 119, 79;
+  --color-success-fill-active: #1a6a47;   --color-success-fill-active-rgb: 26, 106, 71;
+  --color-warning-fill: #f0a323;          --color-warning-fill-rgb: 240, 163, 35;
+  --color-warning-fill-hover: #d98f16;    --color-warning-fill-hover-rgb: 217, 143, 22;
+  --color-warning-fill-active: #b87812;   --color-warning-fill-active-rgb: 184, 120, 18;
+  --color-error-fill: #d13a3a;            --color-error-fill-rgb: 209, 58, 58;
+  --color-error-fill-hover: #c93a3a;      --color-error-fill-hover-rgb: 201, 58, 58;
+  --color-error-fill-active: #b93434;     --color-error-fill-active-rgb: 185, 52, 52;
+  --color-info-fill: #217f91;             --color-info-fill-rgb: 33, 127, 145;
+  --color-info-fill-hover: #1f7485;       --color-info-fill-hover-rgb: 31, 116, 133;
+  --color-info-fill-active: #1c6978;      --color-info-fill-active-rgb: 28, 105, 120;
+
+  --color-success-bg: rgba(var(--color-success-fill-rgb), 0.12);   --color-success-border: rgba(var(--color-success-rgb), 0.3);
+  --color-warning-bg: rgba(var(--color-warning-fill-rgb), 0.12);   --color-warning-border: rgba(var(--color-warning-rgb), 0.3);
+  --color-error-bg: rgba(var(--color-error-fill-rgb), 0.12);       --color-error-border: rgba(var(--color-error-rgb), 0.3);
+  --color-info-bg: rgba(var(--color-info-fill-rgb), 0.12);         --color-info-border: rgba(var(--color-info-rgb), 0.3);
+
+  /* Rules & borders — hairlines that read the same on every surface */
+  --color-border-primary: rgba(255, 255, 255, 0.08);
+  --color-border-secondary: rgba(255, 255, 255, 0.05);
+  --color-border-strong: rgba(255, 255, 255, 0.14);
+  --color-border-hover: rgba(255, 255, 255, 0.24);
+  --color-border-focus: #3d9ad6;     --color-border-focus-rgb: 61, 154, 214;
+
+  /* Interaction washes */
+  --color-nav-hover: rgba(255, 255, 255, 0.045);
+  --color-nav-active: rgba(255, 255, 255, 0.075);
+  --color-row-hover: rgba(255, 255, 255, 0.03);
+  --color-overlay: rgba(11, 13, 15, 0.72);
+
+  /* Discord brand */
+  --color-discord: #5865F2;
+  --color-discord-hover: #4752C4;
+
+  /* Light & depth */
+  --surface-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.035);
+  --glow-primary: rgba(230, 96, 43, 0.32);
+  --glow-secondary: rgba(61, 154, 214, 0.32);
+  --glow-canvas: rgba(230, 96, 43, 0.055);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28), 0 1px 1px rgba(0, 0, 0, 0.18);
+  --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.24), 0 6px 14px -4px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.24), 0 16px 32px -8px rgba(0, 0, 0, 0.48);
+  --shadow-xl: 0 8px 16px rgba(0, 0, 0, 0.28), 0 32px 64px -12px rgba(0, 0, 0, 0.58);
+
+  /* Glass pill (guild header) */
+  --color-glass-bg: rgba(28, 32, 37, 0.55);
+  --color-glass-bg-hover: rgba(35, 40, 46, 0.7);
+  --color-glass-bg-active: rgba(28, 32, 37, 0.85);
+  --color-glass-border: rgba(255, 255, 255, 0.1);
+  --color-glass-border-hover: rgba(61, 154, 214, 0.45);
+  --glass-blur: blur(8px);
+  --color-status-active: #2fbf7f;
+  --color-status-active-bg: rgba(47, 191, 127, 0.12);
+  --color-status-active-border: rgba(47, 191, 127, 0.3);
+  --color-status-inactive: #8b8883;
+  --color-status-inactive-bg: rgba(139, 136, 131, 0.12);
+  --color-status-inactive-border: rgba(139, 136, 131, 0.3);
+}
+
+[data-theme="purple-dusk"] {
+  color-scheme: light;
+  --grain-opacity: 0.05;
+
+  --color-bg-primary: #ebe6e2;      --color-bg-primary-rgb: 235, 230, 226;
+  --color-bg-secondary: #f6f3f0;    --color-bg-secondary-rgb: 246, 243, 240;
+  --color-bg-tertiary: #e2dcd7;     --color-bg-tertiary-rgb: 226, 220, 215;
+  --color-bg-hover: #d7cfc9;        --color-bg-hover-rgb: 215, 207, 201;
+  --color-bg-inset: #fbf9f8;        --color-bg-inset-rgb: 251, 249, 248;
+
+  --color-text-primary: #3f1a3b;    --color-text-primary-rgb: 63, 26, 59;
+  --color-text-secondary: #5d4672;  --color-text-secondary-rgb: 93, 70, 114;
+  --color-text-tertiary: #665a72;   --color-text-tertiary-rgb: 102, 90, 114;
+  --color-text-placeholder: #6d5f7c; --color-text-placeholder-rgb: 109, 95, 124;
+  --color-text-inverse: #ffffff;
+
+  --color-accent-orange: #614978;        --color-accent-orange-rgb: 97, 73, 120;
+  --color-accent-orange-hover: #7a5c8f;  --color-accent-orange-hover-rgb: 122, 92, 143;
+  --color-accent-orange-active: #4f214a; --color-accent-orange-active-rgb: 79, 33, 74;
+  --color-accent-orange-muted: rgba(97, 73, 120, 0.16);
+  --color-accent-orange-fill: #614978;    --color-accent-orange-fill-rgb: 97, 73, 120;
+  --color-accent-orange-fill-hover: #563f6b;  --color-accent-orange-fill-hover-rgb: 86, 63, 107;
+  --color-accent-orange-fill-active: #4f214a;  --color-accent-orange-fill-active-rgb: 79, 33, 74;
+
+  --color-accent-blue: #a8284b;            --color-accent-blue-rgb: 168, 40, 75;
+  --color-accent-blue-hover: #9e2547;      --color-accent-blue-hover-rgb: 158, 37, 71;
+  --color-accent-blue-active: #8c2140;     --color-accent-blue-active-rgb: 140, 33, 64;
+  --color-accent-blue-muted: rgba(168, 40, 75, 0.14);
+  --color-accent-purple: #6d28d9;          --color-accent-purple-rgb: 109, 40, 217;
+  --color-accent-blue-fill: #a8284b;      --color-accent-blue-fill-rgb: 168, 40, 75;
+  --color-accent-blue-fill-hover: #9e2547;  --color-accent-blue-fill-hover-rgb: 158, 37, 71;
+  --color-accent-blue-fill-active: #8c2140;  --color-accent-blue-fill-active-rgb: 140, 33, 64;
+  --color-accent-purple-fill: #6d28d9;    --color-accent-purple-fill-rgb: 109, 40, 217;
+  --color-accent-purple-fill-hover: #6024c8;  --color-accent-purple-fill-hover-rgb: 96, 36, 200;
+  --color-accent-purple-fill-active: #521eab;  --color-accent-purple-fill-active-rgb: 82, 30, 171;
+
+  --color-success: #03684a;        --color-success-rgb: 3, 104, 74;
+  --color-success-hover: #035e42;  --color-success-hover-rgb: 3, 94, 66;
+  --color-success-active: #024f37; --color-success-active-rgb: 2, 79, 55;
+  --color-warning: #a1360a;        --color-warning-rgb: 161, 54, 10;
+  --color-warning-hover: #93310a;  --color-warning-hover-rgb: 147, 49, 10;
+  --color-warning-active: #7c2a09; --color-warning-active-rgb: 124, 42, 9;
+  --color-error: #b01c1c;          --color-error-rgb: 176, 28, 28;
+  --color-error-hover: #a31b1b;    --color-error-hover-rgb: 163, 27, 27;
+  --color-error-active: #8e1818;   --color-error-active-rgb: 142, 24, 24;
+  --color-info: #0b6178;           --color-info-rgb: 11, 97, 120;
+  --color-info-hover: #0a5a6f;     --color-info-hover-rgb: 10, 90, 111;
+  --color-info-active: #084c5e;    --color-info-active-rgb: 8, 76, 94;
+
+  --color-success-fill: #03684a;          --color-success-fill-rgb: 3, 104, 74;
+  --color-success-fill-hover: #035e42;    --color-success-fill-hover-rgb: 3, 94, 66;
+  --color-success-fill-active: #024f37;   --color-success-fill-active-rgb: 2, 79, 55;
+  --color-warning-fill: #f0a323;          --color-warning-fill-rgb: 240, 163, 35;
+  --color-warning-fill-hover: #d98f16;    --color-warning-fill-hover-rgb: 217, 143, 22;
+  --color-warning-fill-active: #b87812;   --color-warning-fill-active-rgb: 184, 120, 18;
+  --color-error-fill: #b01c1c;            --color-error-fill-rgb: 176, 28, 28;
+  --color-error-fill-hover: #a31b1b;      --color-error-fill-hover-rgb: 163, 27, 27;
+  --color-error-fill-active: #8e1818;     --color-error-fill-active-rgb: 142, 24, 24;
+  --color-info-fill: #0b6178;             --color-info-fill-rgb: 11, 97, 120;
+  --color-info-fill-hover: #0a5a6f;       --color-info-fill-hover-rgb: 10, 90, 111;
+  --color-info-fill-active: #084c5e;      --color-info-fill-active-rgb: 8, 76, 94;
+
+  --color-border-primary: rgba(63, 26, 59, 0.14);
+  --color-border-secondary: rgba(63, 26, 59, 0.08);
+  --color-border-strong: rgba(63, 26, 59, 0.24);
+  --color-border-hover: rgba(63, 26, 59, 0.38);
+  --color-border-focus: #614978;     --color-border-focus-rgb: 97, 73, 120;
+
+  --color-nav-hover: rgba(63, 26, 59, 0.06);
+  --color-nav-active: rgba(63, 26, 59, 0.1);
+  --color-row-hover: rgba(63, 26, 59, 0.04);
+  --color-overlay: rgba(63, 26, 59, 0.45);
+
+  --color-discord: #5865F2;
+  --color-discord-hover: #4752C4;
+
+  --surface-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.55);
+  --glow-primary: rgba(97, 73, 120, 0.3);
+  --glow-secondary: rgba(201, 48, 90, 0.3);
+  --glow-canvas: rgba(97, 73, 120, 0.09);
+  --shadow-sm: 0 1px 2px rgba(80, 50, 40, 0.1), 0 1px 1px rgba(80, 50, 40, 0.06);
+  --shadow-md: 0 2px 4px rgba(80, 50, 40, 0.08), 0 6px 14px -4px rgba(80, 50, 40, 0.14);
+  --shadow-lg: 0 4px 8px rgba(80, 50, 40, 0.08), 0 16px 32px -8px rgba(80, 50, 40, 0.18);
+  --shadow-xl: 0 8px 16px rgba(80, 50, 40, 0.1), 0 32px 64px -12px rgba(80, 50, 40, 0.22);
+
+  --color-glass-bg: rgba(246, 243, 240, 0.6);
+  --color-glass-bg-hover: rgba(226, 220, 215, 0.7);
+  --color-glass-bg-active: rgba(215, 207, 201, 0.8);
+  --color-glass-border: rgba(63, 26, 59, 0.18);
+  --color-glass-border-hover: rgba(97, 73, 120, 0.5);
+  --color-status-active: #03684a;
+  --color-status-active-bg: rgba(3, 104, 74, 0.12);
+  --color-status-active-border: rgba(3, 104, 74, 0.35);
+  --color-status-inactive: #665a72;
+  --color-status-inactive-bg: rgba(102, 90, 114, 0.12);
+  --color-status-inactive-border: rgba(102, 90, 114, 0.35);
+}
+
+/* Prototype-only helpers (the app uses Tailwind's scale for these) */
+:root {
+  --font-sans: var(--font-body);
+  --leading-loose: 2;
+  --leading-none: 1;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+  --leading-snug: 1.375;
+  --leading-tight: 1.25;
+  --radius-2xl: 1rem;
+  --radius-full: 9999px;
+  --radius-none: 0;
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-2: 0.5rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-sm: 0.875rem;
+  --text-xl: 1.25rem;
+  --text-xs: 0.75rem;
+  --transition-slow: 300ms ease-out;
+  --z-dropdown: 100;
+  --z-sticky: 200;
 }

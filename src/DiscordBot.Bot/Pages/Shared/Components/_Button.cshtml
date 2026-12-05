@@ -1,25 +1,27 @@
 @model DiscordBot.Bot.ViewModels.Components.ButtonViewModel
 @using System.Linq
 @{
-    var sizeClasses = Model.Size switch
+    // Built on the shared .btn classes, so the partial gets the same fills, focus ring,
+    // disabled state and 44px touch sizing as every hand-written button
+    var sizeClass = Model.Size switch
     {
-        DiscordBot.Bot.ViewModels.Components.ButtonSize.Small => "px-3 py-1.5 text-xs",
-        DiscordBot.Bot.ViewModels.Components.ButtonSize.Large => "px-6 py-3 text-base",
-        _ => "px-5 py-2.5 text-sm"
+        DiscordBot.Bot.ViewModels.Components.ButtonSize.Small => " btn-sm",
+        DiscordBot.Bot.ViewModels.Components.ButtonSize.Large => " btn-lg",
+        _ => ""
     };
 
-    var variantClasses = Model.Variant switch
+    var variantClass = Model.Variant switch
     {
-        DiscordBot.Bot.ViewModels.Components.ButtonVariant.Secondary => "text-text-primary bg-transparent border border-border-primary hover:bg-bg-hover",
-        DiscordBot.Bot.ViewModels.Components.ButtonVariant.Accent => "text-white bg-accent-blue hover:bg-accent-blue-hover active:bg-accent-blue-active",
-        DiscordBot.Bot.ViewModels.Components.ButtonVariant.Danger => "text-white bg-error hover:bg-error/80",
-        DiscordBot.Bot.ViewModels.Components.ButtonVariant.Ghost => "text-text-secondary hover:text-text-primary hover:bg-bg-hover",
-        _ => "text-white bg-accent-orange hover:bg-accent-orange-hover active:bg-accent-orange-active"
+        DiscordBot.Bot.ViewModels.Components.ButtonVariant.Secondary => "btn-secondary",
+        DiscordBot.Bot.ViewModels.Components.ButtonVariant.Accent => "btn-accent",
+        DiscordBot.Bot.ViewModels.Components.ButtonVariant.Danger => "btn-danger",
+        DiscordBot.Bot.ViewModels.Components.ButtonVariant.Ghost => "btn-ghost",
+        _ => "btn-primary"
     };
 
     var baseClasses = Model.IsIconOnly
-        ? "p-2.5 text-text-secondary hover:text-text-primary hover:bg-bg-hover rounded-md transition-colors"
-        : $"inline-flex items-center justify-center gap-2 {sizeClasses} font-semibold {variantClasses} rounded-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-blue disabled:opacity-50 disabled:cursor-not-allowed";
+        ? $"btn btn-ghost btn-icon{sizeClass}"
+        : $"btn {variantClass}{sizeClass}";
 
     // Extract and merge additional classes to avoid duplicate class attributes
     var additionalClass = Model.AdditionalAttributes?.GetValueOrDefault("class");
