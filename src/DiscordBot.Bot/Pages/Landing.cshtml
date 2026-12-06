@@ -7,6 +7,10 @@
 
     const string GitHubUrl = "https://github.com/cpike5/discordbot";
 
+    // Give the hero image for the resolved theme first-paint priority; the other one is lazy (it is
+    // display:none, so it is only fetched if the visitor switches theme).
+    var lightFirst = DiscordBot.Bot.Helpers.ThemeAppearance.Current(HttpContext)?.Theme.ThemeKey == DiscordBot.Bot.Helpers.ThemeAppearance.LightThemeKey;
+
     // The four feature tabs. Each screenshot was captured from the running portal with demo data
     // (scripts/dev/capture-landing-shots.js), in both themes.
     var showcase = new[]
@@ -124,13 +128,14 @@
         .lp-frame img { display: block; width: 100%; height: auto; border-radius: 0.5rem; }
         /* On a phone a whole 1440px screen is unreadable: show the content area, square, past the sidebar */
         @@media (max-width: 639px) {
-            .lp-frame img { aspect-ratio: 1 / 1; object-fit: cover; object-position: 30% 0; }
+            .lp-frame img { aspect-ratio: 1 / 1; object-fit: cover; object-position: 40% 0; }
         }
         .lp-glow {
-            position: absolute; inset: 12% 8% -6% 8%; z-index: -1;
-            background: radial-gradient(ellipse at 50% 40%, rgba(var(--color-accent-orange-rgb), 0.30), transparent 70%);
-            filter: blur(48px);
+            position: absolute; inset: 40% 6% -8% 6%; z-index: -1;
+            background: radial-gradient(ellipse at 50% 70%, rgba(var(--color-accent-orange-rgb), 0.55), transparent 68%);
+            filter: blur(40px);
         }
+        [data-theme="purple-dusk"] .lp-glow { display: none; }
 
         @@media (prefers-reduced-motion: no-preference) {
             .lp-rise { animation: lp-rise 900ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both; }
@@ -227,16 +232,16 @@
                 View on GitHub
             </a>
         </div>
-        <p class="lp-fade mt-5 text-sm text-text-tertiary">Free and open source. Runs on your own server.</p>
+        <p class="lp-fade mt-5 text-sm text-text-tertiary">Source on GitHub. Runs on your own server.</p>
     </div>
 
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-14 sm:mt-16">
         <figure class="lp-rise relative isolate">
             <div class="lp-glow" aria-hidden="true"></div>
             <div class="lp-frame">
-                <img class="shot-dark" src="~/images/landing/dashboard-dark.webp" width="2160" height="1350" decoding="async" fetchpriority="high"
+                <img class="shot-dark" src="~/images/landing/dashboard-dark.webp" width="2160" height="1350" decoding="async" loading="@(lightFirst ? "lazy" : "eager")" fetchpriority="@(lightFirst ? "auto" : "high")"
                      alt="The admin dashboard: bot status, server, member and command counts, a list of connected servers and a live feed of recent command activity." />
-                <img class="shot-light" src="~/images/landing/dashboard-light.webp" width="2160" height="1350" loading="lazy" decoding="async"
+                <img class="shot-light" src="~/images/landing/dashboard-light.webp" width="2160" height="1350" decoding="async" loading="@(lightFirst ? "eager" : "lazy")" fetchpriority="@(lightFirst ? "high" : "auto")"
                      alt="The admin dashboard: bot status, server, member and command counts, a list of connected servers and a live feed of recent command activity." />
             </div>
             <figcaption class="mt-3 text-right text-xs text-text-tertiary">Screenshots show demo data.</figcaption>
@@ -373,6 +378,12 @@
                 });
                 if (focus) tab.focus();
             }
+
+            // Once the page has loaded, fetch the other panels' screenshots for the theme on screen.
+            window.addEventListener('load', () => {
+                const light = document.documentElement.getAttribute('data-theme') === 'purple-dusk';
+                root.querySelectorAll(light ? 'img.shot-light' : 'img.shot-dark').forEach(img => { img.loading = 'eager'; new Image().src = img.currentSrc || img.src; });
+            });
 
             tabs.forEach((tab, i) => {
                 tab.addEventListener('click', () => select(tab, false));

@@ -1,6 +1,7 @@
 // Captures the landing-page screenshots from the running app (offline mode, seeded with
 // scripts/dev/seed-landing-demo.sql). Offline mode has no Discord connection, so the
-// connection indicators are switched to the state the same components show when connected,
+// connection indicators are switched to the state the same components show when connected
+// (the uptime tile, which has no real figure offline, is removed),
 // and member counts (which come from the live Discord cache) are filled from the seeded rows.
 //
 //   node scripts/dev/capture-landing-shots.js <out-dir> [name,name]   (sign-in: admin@example.com / Audit-Pass-123!)
@@ -57,7 +58,6 @@ function stage() {
     }
     if (srv) { if (/Members\s*$/.test((n.parentElement.previousSibling?.textContent || '') + (n.parentElement.parentElement?.textContent || '').split(t)[0])) n.nodeValue = n.nodeValue.replace(t, SERVERS[srv]); }
     else if (label === 'members' && t === '0') n.nodeValue = n.nodeValue.replace('0', '91');
-    else if (label && label.startsWith('uptime') && t === '0%') n.nodeValue = n.nodeValue.replace('0%', '99.9%');
   }
   // Flagged events: the names offline mode cannot resolve from Discord, in the seeded order
   const who = ['jules', 'mira', 'marlow', 'dune', 'kit', 'xan']; let wi = 0;
@@ -65,6 +65,12 @@ function stage() {
     if (n.nodeValue.trim() === 'Unknown user' && wi < who.length) n.nodeValue = n.nodeValue.replace('Unknown user', who[wi++]);
     else if (n.nodeValue.trim() === '#unknown-channel') n.nodeValue = n.nodeValue.replace('#unknown-channel', '#general');
   }
+  // Uptime is measured live and offline mode has none to show, so the tile is left out of the shot
+  // rather than given a number.
+  const up = document.querySelector('[data-stat-uptime]');
+  let upCard = up;
+  while (upCard && upCard.parentElement && upCard.parentElement.children.length < 4) upCard = upCard.parentElement;
+  if (upCard && upCard !== document.body) { const grid = upCard.parentElement; upCard.remove(); grid.style.gridTemplateColumns = 'repeat(3, minmax(0, 1fr))'; }
   const sel = document.querySelector('select');
   if (sel && /channel/i.test(sel.options[0]?.textContent || '')) sel.options[0].textContent = '🔊 Lounge';
 }
