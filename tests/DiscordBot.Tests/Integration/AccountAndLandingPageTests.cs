@@ -43,10 +43,11 @@ public class AccountAndLandingPageTests : IClassFixture<AccountAndLandingPageTes
 
         var html = await anonymous.GetStringAsync("/landing");
 
-        html.Should().Contain("<title>Discord Bot - open source, with a web admin portal</title>");
+        html.Should().Contain("<title>Discord Bot - self-hosted, with a web admin portal</title>");
         html.Should().NotContain("screenshot-placeholder");
         html.Should().NotContainEquivalentOf("coming soon");
         html.Should().NotContain(">MIT<", "the repository has no MIT licence file");
+        html.Should().NotContainEquivalentOf("open source", "the repository has no licence file, so the page does not claim one");
         html.Should().NotMatchRegex("bg-\\[#", "tiles use theme tokens, not hard-coded colours");
     }
 

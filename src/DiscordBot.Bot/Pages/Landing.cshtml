@@ -2,14 +2,17 @@
 @model DiscordBot.Bot.Pages.LandingModel
 @{
     Layout = "_LayoutLanding";
-    ViewData["Title"] = "Discord Bot - open source, with a web admin portal";
-    ViewData["Description"] = "An open-source Discord bot with a web admin portal: moderation, soundboard and text to speech, reminders, analytics and an AI assistant. Run it with Docker or the .NET SDK.";
+    ViewData["Title"] = "Discord Bot - self-hosted, with a web admin portal";
+    ViewData["Description"] = "A self-hosted Discord bot with a web admin portal: moderation, soundboard and text to speech, reminders, analytics and an AI assistant. Source on GitHub; run it with Docker or the .NET SDK.";
 
     const string GitHubUrl = "https://github.com/cpike5/discordbot";
 
-    // Give the hero image for the resolved theme first-paint priority; the other one is lazy (it is
-    // display:none, so it is only fetched if the visitor switches theme).
-    var lightFirst = DiscordBot.Bot.Helpers.ThemeAppearance.Current(HttpContext)?.Theme.ThemeKey == DiscordBot.Bot.Helpers.ThemeAppearance.LightThemeKey;
+    // When the server knows the theme (a saved choice), that hero image gets first-paint priority and
+    // the other stays lazy. When the page follows the OS scheme the server cannot tell which will show,
+    // so both stay lazy: the visible one loads at once (it is in the viewport), the display:none one never.
+    var themeKey = DiscordBot.Bot.Helpers.ThemeAppearance.Current(HttpContext)?.Theme.ThemeKey;
+    var heroDark = themeKey == DiscordBot.Bot.Helpers.ThemeAppearance.DarkThemeKey;
+    var heroLight = themeKey == DiscordBot.Bot.Helpers.ThemeAppearance.LightThemeKey;
 
     // The four feature tabs. Each screenshot was captured from the running portal with demo data
     // (scripts/dev/capture-landing-shots.js), in both themes.
@@ -128,7 +131,7 @@
         .lp-frame img { display: block; width: 100%; height: auto; border-radius: 0.5rem; }
         /* On a phone a whole 1440px screen is unreadable: show the content area, square, past the sidebar */
         @@media (max-width: 639px) {
-            .lp-frame img { aspect-ratio: 1 / 1; object-fit: cover; object-position: 40% 0; }
+            .lp-frame img { aspect-ratio: 1 / 1; object-fit: cover; object-position: 52% 0; }
         }
         .lp-glow {
             position: absolute; inset: 40% 6% -8% 6%; z-index: -1;
@@ -239,9 +242,9 @@
         <figure class="lp-rise relative isolate">
             <div class="lp-glow" aria-hidden="true"></div>
             <div class="lp-frame">
-                <img class="shot-dark" src="~/images/landing/dashboard-dark.webp" width="2160" height="1350" decoding="async" loading="@(lightFirst ? "lazy" : "eager")" fetchpriority="@(lightFirst ? "auto" : "high")"
+                <img class="shot-dark" src="~/images/landing/dashboard-dark.webp" width="2160" height="1350" decoding="async" loading="@(heroDark ? "eager" : "lazy")" fetchpriority="@(heroDark ? "high" : "auto")"
                      alt="The admin dashboard: bot status, server, member and command counts, a list of connected servers and a live feed of recent command activity." />
-                <img class="shot-light" src="~/images/landing/dashboard-light.webp" width="2160" height="1350" decoding="async" loading="@(lightFirst ? "eager" : "lazy")" fetchpriority="@(lightFirst ? "high" : "auto")"
+                <img class="shot-light" src="~/images/landing/dashboard-light.webp" width="2160" height="1350" decoding="async" loading="@(heroLight ? "eager" : "lazy")" fetchpriority="@(heroLight ? "high" : "auto")"
                      alt="The admin dashboard: bot status, server, member and command counts, a list of connected servers and a live feed of recent command activity." />
             </div>
             <figcaption class="mt-3 text-right text-xs text-text-tertiary">Screenshots show demo data.</figcaption>
