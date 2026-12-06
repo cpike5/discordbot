@@ -66,19 +66,24 @@ public class AccountAndLandingPageTests : IClassFixture<AccountAndLandingPageTes
         html.Should().Contain($".NET {Environment.Version.Major}");
         html.Should().NotContain(".NET 8");
 
-        html.Should().Contain("srcset=\"/images/landing/dashboard-dark.webp\" media=\"(prefers-color-scheme: dark)\"");
-        html.Should().MatchRegex("<img src=\"/images/landing/dashboard-light.webp\" width=\"1440\" height=\"900\" loading=\"lazy\"[^>]*alt=\"[^\"]{20,}\"");
+        html.Should().MatchRegex("<img class=\"shot-dark\" src=\"/images/landing/dashboard-dark.webp\"[^>]*alt=\"[^\"]{20,}\"");
+        html.Should().MatchRegex("<img class=\"shot-light\" src=\"/images/landing/dashboard-light.webp\"[^>]*alt=\"[^\"]{20,}\"");
+        html.Should().Contain("[data-theme=\"purple-dusk\"] .lp-frame img.shot-light { display: block; }", "the screenshot follows the app theme, not only the OS setting");
+        html.Should().Contain("Screenshots show demo data.");
     }
 
     [Fact]
-    public async Task Landing_FeatureCardsAreVisibleByDefault_AndOnlyAnimateWhenMotionIsAllowed()
+    public async Task Landing_AnimatesOnlyWhenMotionIsAllowed_AndTheFeatureTabsAreAccessible()
     {
         using var anonymous = _app.Host.CreateAnonymousClient();
 
         var html = await anonymous.GetStringAsync("/landing");
 
-        html.Should().Contain(".feature-card { opacity: 1; }");
-        html.Should().MatchRegex("@media \\(prefers-reduced-motion: no-preference\\) \\{\\s*\\.feature-card \\{\\s*opacity: 0;");
+        html.Should().MatchRegex("@media \\(prefers-reduced-motion: no-preference\\) \\{\\s*\\.lp-rise \\{ animation:", "entrance motion is opt-in");
+        html.Should().Contain("role=\"tablist\"");
+        html.Split("role=\"tab\" class=\"lp-tab\"").Length.Should().Be(5, "four feature tabs");
+        html.Split("role=\"tabpanel\"").Length.Should().Be(5);
+        html.Should().Contain("aria-selected=\"true\"");
     }
 
     [Fact]
